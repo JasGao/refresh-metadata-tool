@@ -1,0 +1,1236 @@
+=== refresh run: 2026-12-01 18:30:00.631871 ===
+repo=/Users/admin/refresh-metadata/refresh-metadata-tool
+python=/Library/Developer/CommandLineTools/usr/bin/python3 (3.9.6)
+args=<full pipeline>
+
+══════════════════════════════════════════════════
+  BscScan Metadata Workflow
+══════════════════════════════════════════════════
+
+── Step 1: Update tokens.csv from Google Sheet ─────
+
+  ▸ Fetch shared token sheet (CSV export)
+  ✓ Pulled 248 token ids from sheet 1OgtsuOP2eKQays_mWAzVK2eRoQKP1QYVRsquGOafH7w (gid=0)
+
+── Run inputs ──────────────────────────
+  Tokens in CSV      248
+
+── Step 2: Ensure starting crawl cookie (account 1) 
+  Account pool       refresh1
+  · Re-logging in 1 account(s) via Selenium (steps 1→2→3)
+  · First tokenId  42494748278207258702571860513298792106713678369818791750067077396081590331095  (from tokens.csv)
+  · [1/1] refresh1
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …1590331095
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/42494748278207258702571860513298792106713678369818791750067077396081590331095
+  ✓ NFT page loaded  …1590331095
+  ✓ Reused Chrome profile session — no Turnstile login needed  refresh1
+  · Step 3/3  Capture cookie + userAgent  refresh1
+  ✓ Captured  12 cookies  cf_clearance=True  session=True
+  ✓ Saved to account state  refresh1
+
+── Step 3: Reset compare output files ──────────────
+  ✓ Progress reset: progress.json
+  ✓ Report reset:   report.json
+
+── Step 4: Crawl — compare BscScan vs on-chain metadata 
+
+  ▸ crawl/compare.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Crawl — BscScan vs on-chain metadata
+══════════════════════════════════════════════════
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Run config ──────────────────────────
+  Total tokens       248
+  Already done       0
+  Remaining          248
+  Concurrency        50
+  RPC                https://bsc-dataseed.binance.org
+  ⚠ …1590331095  out_of_sync (5 diffs)
+  ⚠ …5696677847  out_of_sync (5 diffs)
+  ⚠ …9962495678  out_of_sync (5 diffs)
+  ⚠ …0892424340  out_of_sync (5 diffs)
+  ⚠ …0155170004  out_of_sync (5 diffs)
+  ⚠ …7881233256  out_of_sync (4 diffs)
+  ⚠ …9643268813  out_of_sync (4 diffs)
+  ⚠ …4370630781  out_of_sync (5 diffs)
+  ✓ …8359710052  in_sync
+  ⚠ …4551715779  out_of_sync (5 diffs)
+  ⚠ …6868516212  out_of_sync (5 diffs)
+  ⚠ …3798646621  out_of_sync (5 diffs)
+  ⚠ …7328215175  out_of_sync (5 diffs)
+  ⚠ …1264013976  out_of_sync (5 diffs)
+  ⚠ …7067264456  out_of_sync (5 diffs)
+  ⚠ …8196705423  out_of_sync (4 diffs)
+  ⚠ …3643695001  out_of_sync (5 diffs)
+  ✓ …2897563447  in_sync
+  ⚠ …3214581234  out_of_sync (5 diffs)
+  ⚠ …9400228751  out_of_sync (5 diffs)
+  ⚠ …2957726029  out_of_sync (5 diffs)
+  ⚠ …6682002345  out_of_sync (5 diffs)
+  ⚠ …8663221264  out_of_sync (5 diffs)
+  ⚠ …6552464312  out_of_sync (4 diffs)
+  ⚠ …3032525772  out_of_sync (4 diffs)
+  ⚠ …0745357232  out_of_sync (5 diffs)
+  ⚠ …9234917349  out_of_sync (4 diffs)
+  ⚠ …1400417013  out_of_sync (4 diffs)
+  ⚠ …4696049161  out_of_sync (4 diffs)
+  ⚠ …1437972133  out_of_sync (4 diffs)
+  ⚠ …7011059809  out_of_sync (4 diffs)
+  ⚠ …9990478738  out_of_sync (4 diffs)
+  ✓ …2322059027  in_sync
+  ⚠ …4088054977  out_of_sync (4 diffs)
+  ✓ …7171509581  in_sync
+  ✓ …8743726996  in_sync
+  ⚠ …2445917576  out_of_sync (5 diffs)
+  ✓ …0915192987  in_sync
+  ⚠ …7339841312  out_of_sync (5 diffs)
+  ⚠ …2306612267  out_of_sync (5 diffs)
+  ⚠ …3331779940  out_of_sync (5 diffs)
+  ⚠ …7288841134  out_of_sync (5 diffs)
+  ⚠ …3154682287  out_of_sync (5 diffs)
+  ⚠ …0012066937  out_of_sync (5 diffs)
+  ⚠ …4002110055  out_of_sync (5 diffs)
+  ⚠ …1340698242  out_of_sync (5 diffs)
+  ⚠ …9919372108  out_of_sync (5 diffs)
+  ⚠ …9111468725  out_of_sync (5 diffs)
+  ⚠ …2957632629  out_of_sync (5 diffs)
+  ⚠ …1605742004  out_of_sync (5 diffs)
+  · Batch done — 50/248 tokens
+    ⚠ …2098821546  rpc retry 1/2: [Errno 60] Operation timed out
+    ⚠ …7764788373  metadata retry 1/2: [Errno 60] Operation timed out
+  ⚠ …7764788373  out_of_sync (5 diffs)
+  ⚠ …6620781470  out_of_sync (5 diffs)
+  ⚠ …2386639673  out_of_sync (5 diffs)
+  ⚠ …5814872758  out_of_sync (5 diffs)
+  ⚠ …5247348531  out_of_sync (5 diffs)
+  ⚠ …0948990531  out_of_sync (5 diffs)
+  ⚠ …4769620930  out_of_sync (5 diffs)
+  ⚠ …5848789904  out_of_sync (5 diffs)
+  ✓ …1973372899  in_sync
+  ⚠ …6781963202  out_of_sync (5 diffs)
+  ⚠ …2611965260  out_of_sync (5 diffs)
+  ⚠ …9159473348  out_of_sync (5 diffs)
+  ⚠ …8640009972  out_of_sync (5 diffs)
+  ✓ …6336190471  in_sync
+  ✓ …7698988478  in_sync
+  ⚠ …4340688350  out_of_sync (5 diffs)
+  ⚠ …3353251165  out_of_sync (4 diffs)
+  ✓ …5499053706  in_sync
+  ✓ …1490888100  in_sync
+  ✓ …3613817206  in_sync
+  ✓ …4538953980  in_sync
+  ✓ …0654568504  in_sync
+  ✓ …3282967962  in_sync
+  ✓ …8008603175  in_sync
+  ⚠ …0989501318  out_of_sync (5 diffs)
+  ✓ …2098821546  in_sync
+  ✓ …7223665170  in_sync
+  ✓ …2832664209  in_sync
+  ✓ …6157592564  in_sync
+  ⚠ …5394319130  out_of_sync (5 diffs)
+  ✓ …5990783328  in_sync
+  ⚠ …6580398060  out_of_sync (5 diffs)
+  ✓ …9946298770  in_sync
+  ✓ …9985185220  in_sync
+  ✓ …0670816160  in_sync
+  ✓ …3526807903  in_sync
+  ✓ …1279583937  in_sync
+  ✓ …5293415757  in_sync
+  ✓ …4561048105  in_sync
+  ✓ …8779786838  in_sync
+  ✓ …2570899735  in_sync
+  ✓ …5279993376  in_sync
+  ✓ …9949343876  in_sync
+  ✓ …6862601357  in_sync
+  ✓ …5589194432  in_sync
+  ✓ …8752837776  in_sync
+  ✓ …6531883589  in_sync
+  ✓ …0263763499  in_sync
+  ✓ …2431005940  in_sync
+  ✓ …7125071971  in_sync
+  · Batch done — 100/248 tokens
+  ✓ …3572869430  in_sync
+  ✓ …1602507384  in_sync
+  ✓ …0489029814  in_sync
+  ⚠ …2840697034  out_of_sync (5 diffs)
+  ✓ …7442725534  in_sync
+  ✓ …5657945825  in_sync
+  ✓ …3910432953  in_sync
+  ⚠ …8272801393  out_of_sync (5 diffs)
+  ⚠ …4042637919  out_of_sync (5 diffs)
+  ✓ …7905388248  in_sync
+  ✓ …3377687334  in_sync
+  ✓ …8474145206  in_sync
+  ✓ …5493747894  in_sync
+  ⚠ …6333315703  out_of_sync (5 diffs)
+  ⚠ …1554563802  out_of_sync (5 diffs)
+  ⚠ …3243292409  out_of_sync (5 diffs)
+  ⚠ …1805444346  out_of_sync (5 diffs)
+  ✓ …5153111913  in_sync
+  ✓ …0338863392  in_sync
+  ✓ …0706555864  in_sync
+  ✓ …1147070839  in_sync
+  ✓ …7085456177  in_sync
+  ⚠ …1193808242  out_of_sync (4 diffs)
+  ✓ …8391213380  in_sync
+  ⚠ …2746403629  out_of_sync (4 diffs)
+  ⚠ …3234954066  out_of_sync (4 diffs)
+  ⚠ …6509713394  out_of_sync (4 diffs)
+  ⚠ …1635120496  out_of_sync (5 diffs)
+  ✓ …3954614867  in_sync
+  ✓ …1473299035  in_sync
+  ✓ …3168340000  in_sync
+  ✓ …0343366717  in_sync
+  ✓ …1822759862  in_sync
+  ✓ …7637538917  in_sync
+  ✓ …6096902930  in_sync
+  ✓ …0066009876  in_sync
+  ⚠ …6756274217  out_of_sync (5 diffs)
+  ⚠ …3234117868  out_of_sync (5 diffs)
+  ⚠ …7309135401  out_of_sync (5 diffs)
+  ⚠ …3795260981  out_of_sync (5 diffs)
+  ⚠ …4076731301  out_of_sync (5 diffs)
+  ⚠ …3998004745  out_of_sync (5 diffs)
+  ⚠ …8441732600  out_of_sync (5 diffs)
+  ⚠ …6273857945  out_of_sync (5 diffs)
+  ⚠ …4016918183  out_of_sync (5 diffs)
+  ⚠ …8348917673  out_of_sync (5 diffs)
+  ⚠ …8289783643  out_of_sync (4 diffs)
+  ⚠ …1036100511  out_of_sync (4 diffs)
+  ✓ …9416668930  in_sync
+  ⚠ …6426728834  out_of_sync (4 diffs)
+  · Batch done — 150/248 tokens
+  ✗ …9474626684  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …2337254827  out_of_sync (5 diffs)
+  ✓ …6731182514  in_sync
+  ✗ …3509804331  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …9678641049  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …4863137465  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✓ …1405563334  in_sync
+  ⚠ …8586486035  out_of_sync (5 diffs)
+  ⚠ …0367754583  out_of_sync (5 diffs)
+  ✗ …1904720150  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7441892122  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0768053195  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7361751344  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0063294147  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …5763001263  out_of_sync (5 diffs)
+  ✗ …1093594525  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …3666387166  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7345194856  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8434615283  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …6950613097  out_of_sync (5 diffs)
+  ⚠ …9718746372  out_of_sync (5 diffs)
+  ✗ …1787507812  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …8419758220  out_of_sync (5 diffs)
+  ⚠ …7023086034  out_of_sync (5 diffs)
+  ✗ …1024691758  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …6788491491  out_of_sync (5 diffs)
+  ✗ …4564428251  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7221446202  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6164293833  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8962975050  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …6833171652  out_of_sync (5 diffs)
+  ✗ …1103497413  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6921657884  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …3826933819  out_of_sync (5 diffs)
+  ✗ …2349500730  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …7639359179  out_of_sync (5 diffs)
+  ✗ …1059337643  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …8428926250  out_of_sync (5 diffs)
+  ⚠ …0140526042  out_of_sync (5 diffs)
+  ✗ …7101175719  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0465718878  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7476903173  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …8402795291  out_of_sync (5 diffs)
+  ✓ …2480975524  in_sync
+  ✓ …6456895800  in_sync
+  ✗ …5867331862  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8010009612  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …3010122239  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …6424069054  out_of_sync (5 diffs)
+  ✗ …4199720752  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  · Batch done — 200/248 tokens
+  ✗ …7784038791  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …5916274196  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …2674909956  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0786577006  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✓ …1271770620  in_sync
+  ✗ …7576524215  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …8478085601  out_of_sync (5 diffs)
+  ⚠ …1076209894  out_of_sync (5 diffs)
+  ✗ …7832472013  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …5332032331  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8924860012  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7037188790  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0237088430  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …9127240279  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …9190529207  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …4970635703  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …4016161152  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0198955122  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6079476983  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7658777554  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …9741540376  out_of_sync (5 diffs)
+  ✗ …1117740290  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0472541574  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …0172011814  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7213503200  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …1919265759  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …9681704344  out_of_sync (5 diffs)
+  ✗ …7038443827  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …3714338717  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ⚠ …0709340254  out_of_sync (5 diffs)
+  ✗ …0940605948  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✓ …6488419176  in_sync
+  ✗ …0651190375  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8303027254  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6579834893  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …2303658080  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …4622126117  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6431777676  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6412520914  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …5193113428  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …3689761504  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7693131679  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …6527175413  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7104450444  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …7556001820  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …9163361672  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …8335218478  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  ✗ …2248650029  bscscan: page missing properties (title: BNB Smart Chain Blockchain Explorer | Maintenance Mode)
+  · Batch done — 248/248 tokens
+
+── Crawl results ───────────────────────
+  in_sync            70
+  out_of_sync        107
+  errors             71
+  Progress file      progress.json
+  Report file        report.json
+  Report contents    107 out_of_sync, 71 errors
+
+── Step 5: Refresh out-of-sync + crawl-error tokens (Selenium) 
+  Out-of-sync        107
+  Crawl errors       71
+  To refresh         178
+  Accounts needed    2
+  Account pool       refresh1,refresh2,refresh3,refresh4,refresh5,refresh6,refresh7,refresh8,refresh9,refresh10,refresh11,refresh12,refresh13,refresh14,refresh15,refresh16,refresh17,refresh18,refresh19,refresh20,123yuyu,refresh21,refresh22,refresh23,refresh24,refresh25,refresh26,refresh27,refresh28,refresh29
+
+  ▸ refresh-metadata/refresh.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Refresh — Selenium
+══════════════════════════════════════════════════
+
+── Run config ──────────────────────────
+  Source             report.json
+  Out-of-sync        107
+  Crawl errors       71
+  Tokens             178
+  Limit per account  100 tokens
+  Delay              5.0s between tokens
+  Retry passes       1
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Refresh quota (today) ───────────────
+  refresh1           100/100 left (used 0, since not started)
+  refresh2           100/100 left (used 0, since not started)
+  refresh3           100/100 left (used 0, since not started)
+  refresh4           100/100 left (used 0, since not started)
+  refresh5           100/100 left (used 0, since not started)
+  refresh6           100/100 left (used 0, since not started)
+  refresh7           100/100 left (used 0, since not started)
+  refresh8           100/100 left (used 0, since not started)
+  refresh9           100/100 left (used 0, since not started)
+  refresh10          100/100 left (used 0, since not started)
+  refresh11          100/100 left (used 0, since not started)
+  refresh12          100/100 left (used 0, since not started)
+  refresh13          100/100 left (used 0, since not started)
+  refresh14          100/100 left (used 0, since not started)
+  refresh15          100/100 left (used 0, since not started)
+  refresh16          100/100 left (used 0, since not started)
+  refresh17          100/100 left (used 0, since not started)
+  refresh18          100/100 left (used 0, since not started)
+  refresh19          100/100 left (used 0, since not started)
+  refresh20          100/100 left (used 0, since not started)
+  123yuyu            100/100 left (used 0, since not started)
+  refresh21          100/100 left (used 0, since not started)
+  refresh22          100/100 left (used 0, since not started)
+  refresh23          100/100 left (used 0, since not started)
+  refresh24          100/100 left (used 0, since not started)
+  refresh25          100/100 left (used 0, since not started)
+  refresh26          100/100 left (used 0, since not started)
+  refresh27          100/100 left (used 0, since not started)
+  refresh28          100/100 left (used 0, since not started)
+  refresh29          100/100 left (used 0, since not started)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ⚠ Username not shown on page — accepting signed-in session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …1590331095
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/42494748278207258702571860513298792106713678369818791750067077396081590331095
+  ⚠ Chrome profile session unusable for refresh1 — NFT page did not load (Cloudflare or not logged in).
+  URL: https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/42494748278207258702571860513298792106713678369818791750067077396081590331095
+  ⚠ Saved session unavailable for refresh1 — full login required
+  · Logging in  refresh1
+  · Step 1/3  Selenium login  refresh1
+  · Login attempt 1/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ✓ Logged in as refresh1
+  ✓ Login successful  refresh1  (18.7s)
+  · Step 2/3  Open first token NFT page  …1590331095
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/42494748278207258702571860513298792106713678369818791750067077396081590331095
+  ✓ NFT page loaded  …1590331095
+  ✓ Session ready  refresh1  (100/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …1590331095  (1/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1590331095  refresh clicked  (8.4s)
+  Quota              99/100 remaining for refresh1
+  · Refreshing …5696677847  (2/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5696677847  refresh clicked  (8.4s)
+  Quota              98/100 remaining for refresh1
+  · Refreshing …9962495678  (3/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9962495678  refresh clicked  (7.8s)
+  Quota              97/100 remaining for refresh1
+  · Refreshing …0892424340  (4/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0892424340  refresh clicked  (8.6s)
+  Quota              96/100 remaining for refresh1
+  · Refreshing …0155170004  (5/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0155170004  refresh clicked  (8.6s)
+  Quota              95/100 remaining for refresh1
+  · Refreshing …7881233256  (6/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7881233256  refresh clicked  (7.9s)
+  Quota              94/100 remaining for refresh1
+  · Refreshing …9643268813  (7/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9643268813  refresh clicked  (8.3s)
+  Quota              93/100 remaining for refresh1
+  · Refreshing …4370630781  (8/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4370630781  refresh clicked  (8.7s)
+  Quota              92/100 remaining for refresh1
+  · Refreshing …4551715779  (9/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4551715779  refresh clicked  (8.3s)
+  Quota              91/100 remaining for refresh1
+  · Refreshing …6868516212  (10/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6868516212  refresh clicked  (8.6s)
+  Quota              90/100 remaining for refresh1
+  · Refreshing …3798646621  (11/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3798646621  refresh clicked  (8.7s)
+  Quota              89/100 remaining for refresh1
+  · Refreshing …7328215175  (12/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7328215175  refresh clicked  (8.5s)
+  Quota              88/100 remaining for refresh1
+  · Refreshing …1264013976  (13/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1264013976  refresh clicked  (8.4s)
+  Quota              87/100 remaining for refresh1
+  · Refreshing …7067264456  (14/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7067264456  refresh clicked  (7.9s)
+  Quota              86/100 remaining for refresh1
+  · Refreshing …8196705423  (15/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8196705423  refresh clicked  (8.3s)
+  Quota              85/100 remaining for refresh1
+  · Refreshing …3643695001  (16/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3643695001  refresh clicked  (8.1s)
+  Quota              84/100 remaining for refresh1
+  · Refreshing …3214581234  (17/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3214581234  refresh clicked  (8.5s)
+  Quota              83/100 remaining for refresh1
+  · Refreshing …9400228751  (18/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9400228751  refresh clicked  (8.2s)
+  Quota              82/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …2957726029
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/53934495923761905563187876093544207949402625432280006555774491689472957726029
+  ✓ NFT page loaded  …2957726029
+  ✓ Session ready  refresh1  (82/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …2957726029  (19/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2957726029  refresh clicked  (8.1s)
+  Quota              81/100 remaining for refresh1
+  · Refreshing …6682002345  (20/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6682002345  refresh clicked  (8.3s)
+  Quota              80/100 remaining for refresh1
+  · Refreshing …8663221264  (21/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8663221264  refresh clicked  (7.9s)
+  Quota              79/100 remaining for refresh1
+  · Refreshing …6552464312  (22/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6552464312  refresh clicked  (8.1s)
+  Quota              78/100 remaining for refresh1
+  · Refreshing …3032525772  (23/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3032525772  refresh clicked  (7.9s)
+  Quota              77/100 remaining for refresh1
+  · Refreshing …0745357232  (24/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0745357232  refresh clicked  (8.7s)
+  Quota              76/100 remaining for refresh1
+  · Refreshing …9234917349  (25/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9234917349  refresh clicked  (8.3s)
+  Quota              75/100 remaining for refresh1
+  · Refreshing …1400417013  (26/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1400417013  refresh clicked  (8.0s)
+  Quota              74/100 remaining for refresh1
+  · Refreshing …4696049161  (27/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4696049161  refresh clicked  (8.0s)
+  Quota              73/100 remaining for refresh1
+  · Refreshing …1437972133  (28/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1437972133  refresh clicked  (8.1s)
+  Quota              72/100 remaining for refresh1
+  · Refreshing …7011059809  (29/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7011059809  refresh clicked  (8.1s)
+  Quota              71/100 remaining for refresh1
+  · Refreshing …9990478738  (30/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9990478738  refresh clicked  (8.3s)
+  Quota              70/100 remaining for refresh1
+  · Refreshing …4088054977  (31/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4088054977  refresh clicked  (8.3s)
+  Quota              69/100 remaining for refresh1
+  · Refreshing …2445917576  (32/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2445917576  refresh clicked  (8.1s)
+  Quota              68/100 remaining for refresh1
+  · Refreshing …7339841312  (33/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7339841312  refresh clicked  (8.0s)
+  Quota              67/100 remaining for refresh1
+  · Refreshing …2306612267  (34/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2306612267  refresh clicked  (7.9s)
+  Quota              66/100 remaining for refresh1
+  · Refreshing …3331779940  (35/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3331779940  refresh clicked  (8.4s)
+  Quota              65/100 remaining for refresh1
+  · Refreshing …7288841134  (36/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7288841134  refresh clicked  (8.3s)
+  Quota              64/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …3154682287
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/6436955142323769330162697679057232978346380301223150951732488633033154682287
+  ✓ NFT page loaded  …3154682287
+  ✓ Session ready  refresh1  (64/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …3154682287  (37/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3154682287  refresh clicked  (8.5s)
+  Quota              63/100 remaining for refresh1
+  · Refreshing …0012066937  (38/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0012066937  refresh clicked  (8.3s)
+  Quota              62/100 remaining for refresh1
+  · Refreshing …4002110055  (39/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4002110055  refresh clicked  (8.0s)
+  Quota              61/100 remaining for refresh1
+  · Refreshing …1340698242  (40/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1340698242  refresh clicked  (7.8s)
+  Quota              60/100 remaining for refresh1
+  · Refreshing …9919372108  (41/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9919372108  refresh clicked  (7.9s)
+  Quota              59/100 remaining for refresh1
+  · Refreshing …9111468725  (42/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9111468725  refresh clicked  (7.8s)
+  Quota              58/100 remaining for refresh1
+  · Refreshing …2957632629  (43/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2957632629  refresh clicked  (8.1s)
+  Quota              57/100 remaining for refresh1
+  · Refreshing …1605742004  (44/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1605742004  refresh clicked  (8.3s)
+  Quota              56/100 remaining for refresh1
+  · Refreshing …7764788373  (45/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7764788373  refresh clicked  (8.4s)
+  Quota              55/100 remaining for refresh1
+  · Refreshing …6620781470  (46/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6620781470  refresh clicked  (8.4s)
+  Quota              54/100 remaining for refresh1
+  · Refreshing …2386639673  (47/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2386639673  refresh clicked  (8.2s)
+  Quota              53/100 remaining for refresh1
+  · Refreshing …5814872758  (48/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5814872758  refresh clicked  (8.0s)
+  Quota              52/100 remaining for refresh1
+  · Refreshing …5247348531  (49/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5247348531  refresh clicked  (8.3s)
+  Quota              51/100 remaining for refresh1
+  · Refreshing …0948990531  (50/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0948990531  refresh clicked  (7.8s)
+  Quota              50/100 remaining for refresh1
+  · Refreshing …4769620930  (51/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4769620930  refresh clicked  (8.0s)
+  Quota              49/100 remaining for refresh1
+  · Refreshing …5848789904  (52/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5848789904  refresh clicked  (8.0s)
+  Quota              48/100 remaining for refresh1
+  · Refreshing …6781963202  (53/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6781963202  refresh clicked  (8.5s)
+  Quota              47/100 remaining for refresh1
+  · Refreshing …2611965260  (54/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2611965260  refresh clicked  (8.2s)
+  Quota              46/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …9159473348
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/35364421226468039308539219487517749262814142227442499765739344375639159473348
+  ✓ NFT page loaded  …9159473348
+  ✓ Session ready  refresh1  (46/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …9159473348  (55/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9159473348  refresh clicked  (7.9s)
+  Quota              45/100 remaining for refresh1
+  · Refreshing …8640009972  (56/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8640009972  refresh clicked  (7.7s)
+  Quota              44/100 remaining for refresh1
+  · Refreshing …4340688350  (57/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4340688350  refresh clicked  (7.9s)
+  Quota              43/100 remaining for refresh1
+  · Refreshing …3353251165  (58/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3353251165  refresh clicked  (7.7s)
+  Quota              42/100 remaining for refresh1
+  · Refreshing …0989501318  (59/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0989501318  refresh clicked  (7.8s)
+  Quota              41/100 remaining for refresh1
+  · Refreshing …5394319130  (60/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5394319130  refresh clicked  (8.6s)
+  Quota              40/100 remaining for refresh1
+  · Refreshing …6580398060  (61/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6580398060  refresh clicked  (8.1s)
+  Quota              39/100 remaining for refresh1
+  · Refreshing …2840697034  (62/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2840697034  refresh clicked  (8.7s)
+  Quota              38/100 remaining for refresh1
+  · Refreshing …8272801393  (63/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8272801393  refresh clicked  (8.2s)
+  Quota              37/100 remaining for refresh1
+  · Refreshing …4042637919  (64/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4042637919  refresh clicked  (8.2s)
+  Quota              36/100 remaining for refresh1
+  · Refreshing …6333315703  (65/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6333315703  refresh clicked  (8.5s)
+  Quota              35/100 remaining for refresh1
+  · Refreshing …1554563802  (66/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1554563802  refresh clicked  (8.3s)
+  Quota              34/100 remaining for refresh1
+  · Refreshing …3243292409  (67/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3243292409  refresh clicked  (8.0s)
+  Quota              33/100 remaining for refresh1
+  · Refreshing …1805444346  (68/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1805444346  refresh clicked  (8.4s)
+  Quota              32/100 remaining for refresh1
+  · Refreshing …1193808242  (69/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1193808242  refresh clicked  (8.4s)
+  Quota              31/100 remaining for refresh1
+  · Refreshing …2746403629  (70/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2746403629  refresh clicked  (8.9s)
+  Quota              30/100 remaining for refresh1
+  · Refreshing …3234954066  (71/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3234954066  refresh clicked  (8.3s)
+  Quota              29/100 remaining for refresh1
+  · Refreshing …6509713394  (72/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6509713394  refresh clicked  (8.4s)
+  Quota              28/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.4s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …1635120496
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/62257624738604863094722896979997938345149825711926972132707614471251635120496
+  ✓ NFT page loaded  …1635120496
+  ✓ Session ready  refresh1  (28/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …1635120496  (73/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1635120496  refresh clicked  (8.5s)
+  Quota              27/100 remaining for refresh1
+  · Refreshing …6756274217  (74/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6756274217  refresh clicked  (8.6s)
+  Quota              26/100 remaining for refresh1
+  · Refreshing …3234117868  (75/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3234117868  refresh clicked  (8.1s)
+  Quota              25/100 remaining for refresh1
+  · Refreshing …7309135401  (76/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7309135401  refresh clicked  (8.4s)
+  Quota              24/100 remaining for refresh1
+  · Refreshing …3795260981  (77/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3795260981  refresh clicked  (8.1s)
+  Quota              23/100 remaining for refresh1
+  · Refreshing …4076731301  (78/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4076731301  refresh clicked  (7.9s)
+  Quota              22/100 remaining for refresh1
+  · Refreshing …3998004745  (79/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3998004745  refresh clicked  (8.1s)
+  Quota              21/100 remaining for refresh1
+  · Refreshing …8441732600  (80/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8441732600  refresh clicked  (8.5s)
+  Quota              20/100 remaining for refresh1
+  · Refreshing …6273857945  (81/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6273857945  refresh clicked  (8.3s)
+  Quota              19/100 remaining for refresh1
+  · Refreshing …4016918183  (82/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4016918183  refresh clicked  (7.9s)
+  Quota              18/100 remaining for refresh1
+  · Refreshing …8348917673  (83/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8348917673  refresh clicked  (8.1s)
+  Quota              17/100 remaining for refresh1
+  · Refreshing …8289783643  (84/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8289783643  refresh clicked  (8.0s)
+  Quota              16/100 remaining for refresh1
+  · Refreshing …1036100511  (85/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1036100511  refresh clicked  (8.3s)
+  Quota              15/100 remaining for refresh1
+  · Refreshing …6426728834  (86/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6426728834  refresh clicked  (8.4s)
+  Quota              14/100 remaining for refresh1
+  · Refreshing …2337254827  (87/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2337254827  refresh clicked  (8.4s)
+  Quota              13/100 remaining for refresh1
+  · Refreshing …8586486035  (88/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8586486035  refresh clicked  (8.4s)
+  Quota              12/100 remaining for refresh1
+  · Refreshing …0367754583  (89/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0367754583  refresh clicked  (8.7s)
+  Quota              11/100 remaining for refresh1
+  · Refreshing …5763001263  (90/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5763001263  refresh clicked  (8.2s)
+  Quota              10/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …6950613097
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/75135097036749947142420099505746319216360753764979580224199437161426950613097
+  ✓ NFT page loaded  …6950613097
+  ✓ Session ready  refresh1  (10/100 left, started 2026-12-01T10:31:32Z)
+  · Refreshing …6950613097  (91/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6950613097  refresh clicked  (8.3s)
+  Quota              9/100 remaining for refresh1
+  · Refreshing …9718746372  (92/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9718746372  refresh clicked  (8.0s)
+  Quota              8/100 remaining for refresh1
+  · Refreshing …8419758220  (93/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8419758220  refresh clicked  (8.5s)
+  Quota              7/100 remaining for refresh1
+  · Refreshing …7023086034  (94/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7023086034  refresh clicked  (8.1s)
+  Quota              6/100 remaining for refresh1
+  · Refreshing …6788491491  (95/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6788491491  refresh clicked  (8.0s)
+  Quota              5/100 remaining for refresh1
+  · Refreshing …6833171652  (96/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6833171652  refresh clicked  (8.5s)
+  Quota              4/100 remaining for refresh1
+  · Refreshing …3826933819  (97/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3826933819  refresh clicked  (8.2s)
+  Quota              3/100 remaining for refresh1
+  · Refreshing …7639359179  (98/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7639359179  refresh clicked  (8.2s)
+  Quota              2/100 remaining for refresh1
+  · Refreshing …8428926250  (99/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8428926250  refresh clicked  (7.9s)
+  Quota              1/100 remaining for refresh1
+  · Refreshing …0140526042  (100/178)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0140526042  refresh clicked  (7.8s)
+  Quota              0/100 remaining for refresh1
+  · Refresh quota used up — rotating account
+  ⚠ Rotated to refresh2 (quota used up)
+  · Switching browser session to refresh2
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  · Chrome profile has no live session for refresh2 (landed on https://bscscan.com/login)
+  ⚠ Saved session unavailable for refresh2 — full login required
+  · Logging in  refresh2
+  · Step 1/3  Selenium login  refresh2
+  · Login attempt 1/5  refresh2
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh2  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ✓ Logged in as refresh2
+  ✓ Login successful  refresh2  (14.2s)
+  ✓ Session ready  refresh2  (100/100 left, started 2026-12-01T10:55:18Z)
+  · Refreshing …8402795291  (101/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8402795291  refresh clicked  (8.4s)
+  Quota              99/100 remaining for refresh2
+  · Refreshing …6424069054  (102/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6424069054  refresh clicked  (7.8s)
+  Quota              98/100 remaining for refresh2
+  · Refreshing …8478085601  (103/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8478085601  refresh clicked  (8.1s)
+  Quota              97/100 remaining for refresh2
+  · Refreshing …1076209894  (104/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1076209894  refresh clicked  (8.4s)
+  Quota              96/100 remaining for refresh2
+  · Refreshing …9741540376  (105/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9741540376  refresh clicked  (8.1s)
+  Quota              95/100 remaining for refresh2
+  · Refreshing …9681704344  (106/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9681704344  refresh clicked  (8.6s)
+  Quota              94/100 remaining for refresh2
+  · Refreshing …0709340254  (107/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0709340254  refresh clicked  (8.3s)
+  Quota              93/100 remaining for refresh2
+  · Refreshing …9474626684  (108/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9474626684  refresh clicked  (8.4s)
+  Quota              92/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …3509804331
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/113200789016562550499384475496147493580968538367313279835002236785573509804331
+  ✓ NFT page loaded  …3509804331
+  ✓ Session ready  refresh2  (92/100 left, started 2026-12-01T10:55:18Z)
+  · Refreshing …3509804331  (109/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3509804331  refresh clicked  (8.1s)
+  Quota              91/100 remaining for refresh2
+  · Refreshing …9678641049  (110/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9678641049  refresh clicked  (8.0s)
+  Quota              90/100 remaining for refresh2
+  · Refreshing …4863137465  (111/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4863137465  refresh clicked  (8.0s)
+  Quota              89/100 remaining for refresh2
+  · Refreshing …1904720150  (112/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1904720150  refresh clicked  (7.9s)
+  Quota              88/100 remaining for refresh2
+  · Refreshing …7441892122  (113/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7441892122  refresh clicked  (8.4s)
+  Quota              87/100 remaining for refresh2
+  · Refreshing …0768053195  (114/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0768053195  refresh clicked  (8.5s)
+  Quota              86/100 remaining for refresh2
+  · Refreshing …7361751344  (115/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7361751344  refresh clicked  (7.8s)
+  Quota              85/100 remaining for refresh2
+  · Refreshing …0063294147  (116/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0063294147  refresh clicked  (8.5s)
+  Quota              84/100 remaining for refresh2
+  · Refreshing …1093594525  (117/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1093594525  refresh clicked  (8.9s)
+  Quota              83/100 remaining for refresh2
+  · Refreshing …3666387166  (118/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3666387166  refresh clicked  (8.0s)
+  Quota              82/100 remaining for refresh2
+  · Refreshing …7345194856  (119/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7345194856  refresh clicked  (8.2s)
+  Quota              81/100 remaining for refresh2
+  · Refreshing …8434615283  (120/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8434615283  refresh clicked  (8.3s)
+  Quota              80/100 remaining for refresh2
+  · Refreshing …1787507812  (121/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1787507812  refresh clicked  (8.1s)
+  Quota              79/100 remaining for refresh2
+  · Refreshing …1024691758  (122/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1024691758  refresh clicked  (8.1s)
+  Quota              78/100 remaining for refresh2
+  · Refreshing …4564428251  (123/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4564428251  refresh clicked  (8.9s)
+  Quota              77/100 remaining for refresh2
+  · Refreshing …7221446202  (124/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7221446202  refresh clicked  (8.4s)
+  Quota              76/100 remaining for refresh2
+  · Refreshing …6164293833  (125/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6164293833  refresh clicked  (8.0s)
+  Quota              75/100 remaining for refresh2
+  · Refreshing …8962975050  (126/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8962975050  refresh clicked  (7.8s)
+  Quota              74/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …1103497413
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/81172430845905378669817396303049623002323383586542927179201794187941103497413
+  ✓ NFT page loaded  …1103497413
+  ✓ Session ready  refresh2  (74/100 left, started 2026-12-01T10:55:18Z)
+  · Refreshing …1103497413  (127/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1103497413  refresh clicked  (8.4s)
+  Quota              73/100 remaining for refresh2
+  · Refreshing …6921657884  (128/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6921657884  refresh clicked  (8.7s)
+  Quota              72/100 remaining for refresh2
+  · Refreshing …2349500730  (129/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2349500730  refresh clicked  (8.0s)
+  Quota              71/100 remaining for refresh2
+  · Refreshing …1059337643  (130/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1059337643  refresh clicked  (8.0s)
+  Quota              70/100 remaining for refresh2
+  · Refreshing …7101175719  (131/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7101175719  refresh clicked  (8.1s)
+  Quota              69/100 remaining for refresh2
+  · Refreshing …0465718878  (132/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0465718878  refresh clicked  (8.2s)
+  Quota              68/100 remaining for refresh2
+  · Refreshing …7476903173  (133/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7476903173  refresh clicked  (8.3s)
+  Quota              67/100 remaining for refresh2
+  · Refreshing …5867331862  (134/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5867331862  refresh clicked  (8.3s)
+  Quota              66/100 remaining for refresh2
+  · Refreshing …8010009612  (135/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8010009612  refresh clicked  (8.0s)
+  Quota              65/100 remaining for refresh2
+  · Refreshing …3010122239  (136/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3010122239  refresh clicked  (7.9s)
+  Quota              64/100 remaining for refresh2
+  · Refreshing …4199720752  (137/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4199720752  refresh clicked  (8.6s)
+  Quota              63/100 remaining for refresh2
+  · Refreshing …7784038791  (138/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7784038791  refresh clicked  (8.5s)
+  Quota              62/100 remaining for refresh2
+  · Refreshing …5916274196  (139/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5916274196  refresh clicked  (8.5s)
+  Quota              61/100 remaining for refresh2
+  · Refreshing …2674909956  (140/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2674909956  refresh clicked  (8.1s)
+  Quota              60/100 remaining for refresh2
+  · Refreshing …0786577006  (141/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0786577006  refresh clicked  (8.6s)
+  Quota              59/100 remaining for refresh2
+  · Refreshing …7576524215  (142/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7576524215  refresh clicked  (11.1s)
+  Quota              58/100 remaining for refresh2
+  · Refreshing …7832472013  (143/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7832472013  refresh clicked  (11.7s)
+  Quota              57/100 remaining for refresh2
+  · Refreshing …5332032331  (144/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5332032331  refresh clicked  (11.0s)
+  Quota              56/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …8924860012
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/113582582972470044736611157092524318698379197343336782953914912091428924860012
+  ✓ NFT page loaded  …8924860012
+  ✓ Session ready  refresh2  (56/100 left, started 2026-12-01T10:55:18Z)
+  · Refreshing …8924860012  (145/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8924860012  refresh clicked  (10.6s)
+  Quota              55/100 remaining for refresh2
+  · Refreshing …7037188790  (146/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7037188790  refresh clicked  (9.9s)
+  Quota              54/100 remaining for refresh2
+  · Refreshing …0237088430  (147/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0237088430  refresh clicked  (10.6s)
+  Quota              53/100 remaining for refresh2
+  · Refreshing …9127240279  (148/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9127240279  refresh clicked  (10.4s)
+  Quota              52/100 remaining for refresh2
+  · Refreshing …9190529207  (149/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9190529207  refresh clicked  (11.5s)
+  Quota              51/100 remaining for refresh2
+  · Refreshing …4970635703  (150/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4970635703  refresh clicked  (11.1s)
+  Quota              50/100 remaining for refresh2
+  · Refreshing …4016161152  (151/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4016161152  refresh clicked  (11.6s)
+  Quota              49/100 remaining for refresh2
+  · Refreshing …0198955122  (152/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0198955122  refresh clicked  (12.9s)
+  Quota              48/100 remaining for refresh2
+  · Refreshing …6079476983  (153/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6079476983  refresh clicked  (10.6s)
+  Quota              47/100 remaining for refresh2
+  · Refreshing …7658777554  (154/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7658777554  refresh clicked  (9.4s)
+  Quota              46/100 remaining for refresh2
+  · Refreshing …1117740290  (155/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1117740290  refresh clicked  (10.9s)
+  Quota              45/100 remaining for refresh2
+  · Refreshing …0472541574  (156/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0472541574  refresh clicked  (10.6s)
+  Quota              44/100 remaining for refresh2
+  · Refreshing …0172011814  (157/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0172011814  refresh clicked  (10.4s)
+  Quota              43/100 remaining for refresh2
+  · Refreshing …7213503200  (158/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7213503200  refresh clicked  (11.7s)
+  Quota              42/100 remaining for refresh2
+  · Refreshing …1919265759  (159/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1919265759  refresh clicked  (10.6s)
+  Quota              41/100 remaining for refresh2
+  · Refreshing …7038443827  (160/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7038443827  refresh clicked  (11.3s)
+  Quota              40/100 remaining for refresh2
+  · Refreshing …3714338717  (161/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3714338717  refresh clicked  (12.5s)
+  Quota              39/100 remaining for refresh2
+  · Refreshing …0940605948  (162/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0940605948  refresh clicked  (11.5s)
+  Quota              38/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …0651190375
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/80648273424231745402623302495679022012432480191527319357961664587250651190375
+  ✓ NFT page loaded  …0651190375
+  ✓ Session ready  refresh2  (38/100 left, started 2026-12-01T10:55:18Z)
+  · Refreshing …0651190375  (163/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0651190375  refresh clicked  (10.3s)
+  Quota              37/100 remaining for refresh2
+  · Refreshing …8303027254  (164/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8303027254  refresh clicked  (9.0s)
+  Quota              36/100 remaining for refresh2
+  · Refreshing …6579834893  (165/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6579834893  refresh clicked  (10.3s)
+  Quota              35/100 remaining for refresh2
+  · Refreshing …2303658080  (166/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2303658080  refresh clicked  (12.9s)
+  Quota              34/100 remaining for refresh2
+  · Refreshing …4622126117  (167/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4622126117  refresh clicked  (10.3s)
+  Quota              33/100 remaining for refresh2
+  · Refreshing …6431777676  (168/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6431777676  refresh clicked  (13.8s)
+  Quota              32/100 remaining for refresh2
+  · Refreshing …6412520914  (169/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6412520914  refresh clicked  (13.2s)
+  Quota              31/100 remaining for refresh2
+  · Refreshing …5193113428  (170/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5193113428  refresh clicked  (12.4s)
+  Quota              30/100 remaining for refresh2
+  · Refreshing …3689761504  (171/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3689761504  refresh clicked  (9.6s)
+  Quota              29/100 remaining for refresh2
+  · Refreshing …7693131679  (172/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7693131679  refresh clicked  (9.3s)
+  Quota              28/100 remaining for refresh2
+  · Refreshing …6527175413  (173/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6527175413  refresh clicked  (10.1s)
+  Quota              27/100 remaining for refresh2
+  · Refreshing …7104450444  (174/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7104450444  refresh clicked  (12.2s)
+  Quota              26/100 remaining for refresh2
+  · Refreshing …7556001820  (175/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7556001820  refresh clicked  (11.5s)
+  Quota              25/100 remaining for refresh2
+  · Refreshing …9163361672  (176/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9163361672  refresh clicked  (15.5s)
+  Quota              24/100 remaining for refresh2
+  · Refreshing …8335218478  (177/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8335218478  refresh clicked  (22.4s)
+  Quota              23/100 remaining for refresh2
+  · Refreshing …2248650029  (178/178)  (account: refresh2)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2248650029  refresh clicked  (9.5s)
+  Quota              22/100 remaining for refresh2
+
+── Refresh results ─────────────────────
+  Succeeded          178
+  Failed             0
+  Not attempted      0
+  Total              178
+
+══════════════════════════════════════════════════
+  Workflow complete
+══════════════════════════════════════════════════
+=== exit 0 at 2026-12-01 19:15:36.446757 ===
