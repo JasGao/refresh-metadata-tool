@@ -1,0 +1,215 @@
+=== refresh run: 2026-12-02 18:30:00.611166 ===
+repo=/Users/admin/refresh-metadata/refresh-metadata-tool
+python=/Library/Developer/CommandLineTools/usr/bin/python3 (3.9.6)
+args=<full pipeline>
+
+══════════════════════════════════════════════════
+  BscScan Metadata Workflow
+══════════════════════════════════════════════════
+
+── Step 1: Update tokens.csv from Google Sheet ─────
+
+  ▸ Fetch shared token sheet (CSV export)
+  ✓ Pulled 16 token ids from sheet 1OgtsuOP2eKQays_mWAzVK2eRoQKP1QYVRsquGOafH7w (gid=0)
+
+── Run inputs ──────────────────────────
+  Tokens in CSV      16
+
+── Step 2: Ensure starting crawl cookie (account 1) 
+  Account pool       refresh1
+  · Re-logging in 1 account(s) via Selenium (steps 1→2→3)
+  · First tokenId  106367037316646961062589926924115743295538762658277211972443754866195515138514  (from tokens.csv)
+  · [1/1] refresh1
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (2.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …5515138514
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/106367037316646961062589926924115743295538762658277211972443754866195515138514
+  ✓ NFT page loaded  …5515138514
+  ✓ Reused Chrome profile session — no Turnstile login needed  refresh1
+  · Step 3/3  Capture cookie + userAgent  refresh1
+  ✓ Captured  12 cookies  cf_clearance=True  session=True
+  ✓ Saved to account state  refresh1
+
+── Step 3: Reset compare output files ──────────────
+  ✓ Progress reset: progress.json
+  ✓ Report reset:   report.json
+
+── Step 4: Crawl — compare BscScan vs on-chain metadata 
+
+  ▸ crawl/compare.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Crawl — BscScan vs on-chain metadata
+══════════════════════════════════════════════════
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Run config ──────────────────────────
+  Total tokens       16
+  Already done       0
+  Remaining          16
+  Concurrency        50
+  RPC                https://bsc-dataseed.binance.org
+    ⚠ …9163361672  metadata retry 1/2: [Errno 60] Operation timed out
+  ✓ …5515138514  in_sync
+  ⚠ …4472926334  out_of_sync (5 diffs)
+  ⚠ …6412520914  out_of_sync (4 diffs)
+  ⚠ …5193113428  out_of_sync (4 diffs)
+  ⚠ …3689761504  out_of_sync (4 diffs)
+  ⚠ …7693131679  out_of_sync (4 diffs)
+  ⚠ …9484708644  out_of_sync (4 diffs)
+  ⚠ …4818443036  out_of_sync (4 diffs)
+  ⚠ …2299662786  out_of_sync (4 diffs)
+  ✓ …7701512784  in_sync
+  ⚠ …6527175413  out_of_sync (4 diffs)
+  ⚠ …7104450444  out_of_sync (4 diffs)
+  ⚠ …7556001820  out_of_sync (4 diffs)
+  ⚠ …9163361672  out_of_sync (4 diffs)
+  ⚠ …8335218478  out_of_sync (4 diffs)
+  ⚠ …2248650029  out_of_sync (4 diffs)
+  · Batch done — 16/16 tokens
+
+── Crawl results ───────────────────────
+  in_sync            2
+  out_of_sync        14
+  errors             0
+  Progress file      progress.json
+  Report file        report.json
+  Report contents    14 out_of_sync, 0 errors
+
+── Step 5: Refresh out-of-sync + crawl-error tokens (Selenium) 
+  Out-of-sync        14
+  To refresh         14
+  Accounts needed    1
+  Account pool       refresh1,refresh2,refresh3,refresh4,refresh5,refresh6,refresh7,refresh8,refresh9,refresh10,refresh11,refresh12,refresh13,refresh14,refresh15,refresh16,refresh17,refresh18,refresh19,refresh20,123yuyu,refresh21,refresh22,refresh23,refresh24,refresh25,refresh26,refresh27,refresh28,refresh29
+
+  ▸ refresh-metadata/refresh.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Refresh — Selenium
+══════════════════════════════════════════════════
+
+── Run config ──────────────────────────
+  Source             report.json
+  Out-of-sync        14
+  Tokens             14
+  Limit per account  100 tokens
+  Delay              5.0s between tokens
+  Retry passes       1
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Refresh quota (today) ───────────────
+  refresh1           100/100 left (used 0, since not started)
+  refresh2           100/100 left (used 0, since not started)
+  refresh3           100/100 left (used 0, since not started)
+  refresh4           100/100 left (used 0, since not started)
+  refresh5           100/100 left (used 0, since not started)
+  refresh6           100/100 left (used 0, since not started)
+  refresh7           100/100 left (used 0, since not started)
+  refresh8           100/100 left (used 0, since not started)
+  refresh9           100/100 left (used 0, since not started)
+  refresh10          100/100 left (used 0, since not started)
+  refresh11          100/100 left (used 0, since not started)
+  refresh12          100/100 left (used 0, since not started)
+  refresh13          100/100 left (used 0, since not started)
+  refresh14          100/100 left (used 0, since not started)
+  refresh15          100/100 left (used 0, since not started)
+  refresh16          100/100 left (used 0, since not started)
+  refresh17          100/100 left (used 0, since not started)
+  refresh18          100/100 left (used 0, since not started)
+  refresh19          100/100 left (used 0, since not started)
+  refresh20          100/100 left (used 0, since not started)
+  123yuyu            100/100 left (used 0, since not started)
+  refresh21          100/100 left (used 0, since not started)
+  refresh22          100/100 left (used 0, since not started)
+  refresh23          100/100 left (used 0, since not started)
+  refresh24          100/100 left (used 0, since not started)
+  refresh25          100/100 left (used 0, since not started)
+  refresh26          100/100 left (used 0, since not started)
+  refresh27          100/100 left (used 0, since not started)
+  refresh28          100/100 left (used 0, since not started)
+  refresh29          100/100 left (used 0, since not started)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …4472926334
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/23127821899344987898326239121092358640434339217616396608809208543624472926334
+  ✓ NFT page loaded  …4472926334
+  ✓ Session ready  refresh1  (100/100 left, started 2026-12-02T10:30:59Z)
+  · Refreshing …4472926334  (1/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4472926334  refresh clicked  (7.9s)
+  Quota              99/100 remaining for refresh1
+  · Refreshing …6412520914  (2/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6412520914  refresh clicked  (8.1s)
+  Quota              98/100 remaining for refresh1
+  · Refreshing …5193113428  (3/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5193113428  refresh clicked  (8.0s)
+  Quota              97/100 remaining for refresh1
+  · Refreshing …3689761504  (4/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3689761504  refresh clicked  (8.4s)
+  Quota              96/100 remaining for refresh1
+  · Refreshing …7693131679  (5/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7693131679  refresh clicked  (8.2s)
+  Quota              95/100 remaining for refresh1
+  · Refreshing …9484708644  (6/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9484708644  refresh clicked  (8.0s)
+  Quota              94/100 remaining for refresh1
+  · Refreshing …4818443036  (7/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4818443036  refresh clicked  (8.6s)
+  Quota              93/100 remaining for refresh1
+  · Refreshing …2299662786  (8/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2299662786  refresh clicked  (8.3s)
+  Quota              92/100 remaining for refresh1
+  · Refreshing …6527175413  (9/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6527175413  refresh clicked  (8.7s)
+  Quota              91/100 remaining for refresh1
+  · Refreshing …7104450444  (10/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7104450444  refresh clicked  (8.4s)
+  Quota              90/100 remaining for refresh1
+  · Refreshing …7556001820  (11/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7556001820  refresh clicked  (7.9s)
+  Quota              89/100 remaining for refresh1
+  · Refreshing …9163361672  (12/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9163361672  refresh clicked  (8.5s)
+  Quota              88/100 remaining for refresh1
+  · Refreshing …8335218478  (13/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8335218478  refresh clicked  (8.1s)
+  Quota              87/100 remaining for refresh1
+  · Refreshing …2248650029  (14/14)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2248650029  refresh clicked  (8.0s)
+  Quota              86/100 remaining for refresh1
+
+── Refresh results ─────────────────────
+  Succeeded          14
+  Failed             0
+  Not attempted      0
+  Total              14
+
+══════════════════════════════════════════════════
+  Workflow complete
+══════════════════════════════════════════════════
+=== exit 0 at 2026-12-02 18:34:02.787347 ===
