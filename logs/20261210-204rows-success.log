@@ -1,0 +1,1887 @@
+=== refresh run: 2026-12-10 18:30:05.765439 ===
+repo=/Users/admin/refresh-metadata/refresh-metadata-tool
+python=/Library/Developer/CommandLineTools/usr/bin/python3 (3.9.6)
+args=<full pipeline>
+
+══════════════════════════════════════════════════
+  BscScan Metadata Workflow
+══════════════════════════════════════════════════
+
+── Step 1: Update tokens.csv from Google Sheet ─────
+
+  ▸ Fetch shared token sheet (CSV export)
+  ✓ Pulled 204 token ids from sheet 1OgtsuOP2eKQays_mWAzVK2eRoQKP1QYVRsquGOafH7w (gid=0)
+
+── Run inputs ──────────────────────────
+  Tokens in CSV      204
+
+── Step 2: Ensure starting crawl cookie (account 1) 
+  Account pool       refresh1
+  · Re-logging in 1 account(s) via Selenium (steps 1→2→3)
+  · First tokenId  72772422652163987948451208098190889507230689999413106292433038508849160305395  (from tokens.csv)
+  · [1/1] refresh1
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …9160305395
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/72772422652163987948451208098190889507230689999413106292433038508849160305395
+  ✓ NFT page loaded  …9160305395
+  ✓ Reused Chrome profile session — no Turnstile login needed  refresh1
+  · Step 3/3  Capture cookie + userAgent  refresh1
+  ✓ Captured  12 cookies  cf_clearance=True  session=True
+  ✓ Saved to account state  refresh1
+
+── Step 3: Reset compare output files ──────────────
+  ✓ Progress reset: progress.json
+  ✓ Report reset:   report.json
+
+── Step 4: Crawl — compare BscScan vs on-chain metadata 
+
+  ▸ crawl/compare.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Crawl — BscScan vs on-chain metadata
+══════════════════════════════════════════════════
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Run config ──────────────────────────
+  Total tokens       204
+  Already done       0
+  Remaining          204
+  Concurrency        50
+  RPC                https://bsc-dataseed.binance.org
+    ⚠ …3839511085  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5663986683  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4088137020  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …1557644852  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9114506873  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …9751891077  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1691615506  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7291054040  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2218774808  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0384089849  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9594657456  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6814004196  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9565579604  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3133352022  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …1501370957  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7845294908  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …7801837941  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9160305395  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0243162846  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7126117701  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3516964620  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8840451572  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5576779277  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0140965747  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …6984498462  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …2353788214  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0250837677  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5271313322  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3452432180  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3922889836  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …8850696929  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …9108652888  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5927341073  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8542027881  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7301431367  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7567045294  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4857312957  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5347602651  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5890200994  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6861744260  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4271491790  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …8832250336  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …4022934243  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2023713819  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3956189364  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1791163512  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0987940944  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9327049259  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0822743079  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4086048413  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9751891077  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3839511085  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5663986683  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1557644852  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0243162846  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9114506873  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4088137020  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9160305395  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7291054040  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7845294908  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6814004196  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9594657456  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1691615506  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …7126117701  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …2353788214  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9565579604  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6984498462  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3452432180  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8832250336  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0140965747  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6861744260  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5347602651  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …4271491790  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …7801837941  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3516964620  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3922889836  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9108652888  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4857312957  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1501370957  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0384089849  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7301431367  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8840451572  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3133352022  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …5890200994  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …4022934243  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2023713819  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3956189364  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1791163512  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0987940944  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8850696929  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2218774808  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5576779277  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5927341073  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0250837677  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7567045294  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4086048413  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0822743079  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5271313322  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8542027881  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9327049259  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9160305395  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4088137020  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5576779277  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8840451572  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2218774808  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1791163512  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9565579604  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3133352022  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9114506873  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0140965747  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2023713819  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9327049259  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0822743079  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7291054040  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3956189364  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5663986683  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1691615506  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7845294908  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4086048413  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9751891077  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0250837677  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7126117701  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4022934243  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1501370957  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1557644852  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3839511085  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0243162846  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7801837941  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3516964620  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6814004196  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6984498462  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9594657456  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3922889836  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0384089849  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3452432180  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2353788214  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5271313322  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0987940944  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8850696929  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9108652888  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8542027881  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5927341073  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7301431367  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7567045294  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4857312957  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5347602651  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8832250336  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5890200994  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4271491790  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6861744260  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  · Batch done — 50/204 tokens
+    ⚠ …8152848275  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8104240151  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5908030413  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9210812189  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8142805853  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2396832515  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2390130045  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …0025247692  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …0434922022  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …4094699531  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …8946783388  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1390522740  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8457239811  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7090004342  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1491104988  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9484489744  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0228552486  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7972696468  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6734246696  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3436318519  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6932578175  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1373351005  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4353627494  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7180130279  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8297512596  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4010971479  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3288932852  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4239235282  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8346877376  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3442132967  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7907400809  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2833117637  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2737540169  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9371910236  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7066017814  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9302879658  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …2021851610  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …8905889787  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9952892641  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5046135047  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9399022713  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0248019522  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4291202474  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4014919828  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8703037465  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0245006364  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9021989332  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0161746644  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4250180299  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2299518267  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8142805853  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0025247692  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …5908030413  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8152848275  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2396832515  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …8104240151  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9210812189  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4094699531  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2390130045  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8457239811  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4353627494  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7180130279  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …0434922022  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4010971479  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7090004342  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6734246696  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …3288932852  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1491104988  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1373351005  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8346877376  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6932578175  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4239235282  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …9484489744  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9952892641  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …8297512596  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2833117637  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8946783388  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7907400809  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0228552486  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8905889787  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7066017814  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9371910236  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3442132967  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2021851610  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5046135047  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9399022713  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0248019522  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4291202474  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4014919828  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8703037465  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0245006364  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7972696468  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1390522740  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …9021989332  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …0161746644  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3436318519  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4250180299  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9302879658  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2737540169  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2299518267  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5046135047  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8152848275  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9210812189  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9399022713  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5908030413  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8104240151  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8142805853  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0248019522  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2396832515  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0434922022  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4291202474  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0025247692  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2299518267  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2390130045  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4014919828  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4094699531  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8946783388  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8703037465  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8457239811  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7972696468  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7090004342  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9484489744  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1390522740  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6734246696  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1491104988  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6932578175  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0228552486  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3436318519  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0245006364  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8297512596  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1373351005  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7180130279  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4010971479  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4353627494  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3288932852  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4239235282  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7907400809  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8346877376  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3442132967  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9021989332  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2833117637  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7066017814  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0161746644  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9371910236  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2021851610  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9952892641  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2737540169  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4250180299  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8905889787  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9302879658  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  · Batch done — 100/204 tokens
+    ⚠ …1495866170  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9935837868  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7592360648  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4514989743  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1498639193  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2547681522  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4712202562  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4333659144  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3450682021  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1470540428  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6943056775  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4888020677  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8517077678  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8834668745  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2942370169  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …8367104465  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3122297812  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5441769337  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …6454329391  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5314278046  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6678276725  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0269065185  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3494622243  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1164056383  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9760567210  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5218567199  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0331931426  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0007837929  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7381630625  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7378027686  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5919171035  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2239029385  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6808858546  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4850023686  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5768035084  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8671455593  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2636631025  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1673973809  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6422338816  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3889875048  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4787421947  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2765888172  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0543890728  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5791411656  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0293240867  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9906991745  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4461330498  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6436223863  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7666484251  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7592360648  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9935837868  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1495866170  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1470540428  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4514989743  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4712202562  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2547681522  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4888020677  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3450682021  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5218567199  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4333659144  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2942370169  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8517077678  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2886608243  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5919171035  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6454329391  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3494622243  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …7381630625  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …8671455593  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3122297812  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5441769337  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0331931426  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …8367104465  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …7378027686  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5314278046  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0269065185  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3889875048  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4850023686  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1164056383  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5791411656  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2765888172  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4787421947  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2636631025  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2239029385  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0007837929  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0543890728  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6422338816  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1673973809  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6808858546  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0293240867  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4461330498  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6943056775  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1498639193  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6436223863  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7666484251  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9760567210  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6678276725  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5768035084  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9906991745  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8834668745  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2886608243  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1498639193  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7592360648  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2547681522  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1495866170  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4514989743  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0293240867  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9935837868  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3450682021  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4712202562  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6943056775  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4333659144  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1470540428  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9906991745  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8517077678  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4888020677  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6678276725  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8834668745  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2942370169  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4461330498  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3122297812  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5218567199  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0331931426  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6454329391  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0269065185  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8367104465  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2636631025  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5441769337  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5314278046  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0007837929  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1164056383  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7381630625  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3494622243  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2239029385  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9760567210  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7378027686  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5919171035  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6808858546  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5768035084  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8671455593  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4850023686  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3889875048  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1673973809  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6422338816  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2765888172  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4787421947  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6436223863  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2886608243  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5791411656  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7666484251  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0543890728  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  · Batch done — 150/204 tokens
+    ⚠ …2088887264  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4800397414  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3430046049  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7148547218  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …4302217755  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3023169755  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …0131412398  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9887745952  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5559830890  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0013918102  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6023383354  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6624429324  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3930126797  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1271263541  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9994871669  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0906291700  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6248807598  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0540356669  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2733164514  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6427280892  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0467793800  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2754234266  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0415584971  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7796335038  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7484146287  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2064139936  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5630481860  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4638243526  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8667813262  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4041833361  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6522710313  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9220470171  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6631069848  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2880651361  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5153295340  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8620038986  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3849718415  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3406133555  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1889993715  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6183161295  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8177015740  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6844937566  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6237688213  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8864688621  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0522050824  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4887714087  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9411388624  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2434265624  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4384875867  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3757647600  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4800397414  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2088887264  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4302217755  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0131412398  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7148547218  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9994871669  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3023169755  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2733164514  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6624429324  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …0906291700  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6248807598  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …7484146287  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9887745952  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4638243526  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0013918102  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4887714087  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6023383354  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3406133555  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0540356669  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6237688213  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8620038986  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6183161295  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2064139936  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4041833361  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8667813262  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …0467793800  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2754234266  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1889993715  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6522710313  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0415584971  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5630481860  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …6427280892  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3930126797  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6844937566  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …1271263541  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)    ⚠ …2880651361  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+
+    ⚠ …3849718415  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8864688621  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0522050824  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9220470171  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9411388624  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5559830890  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …2434265624  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3430046049  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4384875867  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …3757647600  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7796335038  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …6631069848  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …5153295340  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …8177015740  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3430046049  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2088887264  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4800397414  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4302217755  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3023169755  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7148547218  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0131412398  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2434265624  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6624429324  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5559830890  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9887745952  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0013918102  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6427280892  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0540356669  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1271263541  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9994871669  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0906291700  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0467793800  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3930126797  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6248807598  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2733164514  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6023383354  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2754234266  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0415584971  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7484146287  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7796335038  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5630481860  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4638243526  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2064139936  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8667813262  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4041833361  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …5153295340  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4384875867  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6522710313  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8620038986  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9220470171  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3849718415  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …2880651361  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3757647600  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6631069848  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6844937566  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …3406133555  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8177015740  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …1889993715  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9411388624  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6183161295  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …6237688213  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …8864688621  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0522050824  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4887714087  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  · Batch done — 200/204 tokens
+    ⚠ …0519105432  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7785750085  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4418140642  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9689726464  bscscan retry 1/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …0519105432  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …4418140642  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …7785750085  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+    ⚠ …9689726464  bscscan retry 2/2: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …7785750085  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …4418140642  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …9689726464  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  ✗ …0519105432  bscscan: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)
+  · Batch done — 204/204 tokens
+
+── Crawl results ───────────────────────
+  in_sync            0
+  out_of_sync        0
+  errors             204
+  Progress file      progress.json
+  Report file        report.json
+  Report contents    0 out_of_sync, 204 errors
+
+── Step 5: Refresh out-of-sync + crawl-error tokens (Selenium) 
+  Out-of-sync        0
+  Crawl errors       204
+  To refresh         204
+  Accounts needed    3
+  Account pool       refresh1,refresh2,refresh3,refresh4,refresh5,refresh6,refresh7,refresh8,refresh9,refresh10,refresh11,refresh12,refresh13,refresh14,refresh15,refresh16,refresh17,refresh18,refresh19,refresh20,123yuyu,refresh21,refresh22,refresh23,refresh24,refresh25,refresh26,refresh27,refresh28,refresh29
+
+  ▸ refresh-metadata/refresh.py
+/Users/admin/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+══════════════════════════════════════════════════
+  Refresh — Selenium
+══════════════════════════════════════════════════
+
+── Run config ──────────────────────────
+  Source             report.json
+  Out-of-sync        0
+  Crawl errors       204
+  Tokens             204
+  Limit per account  100 tokens
+  Delay              5.0s between tokens
+  Retry passes       1
+  Account pool       refresh1, refresh2, refresh3, refresh4, refresh5, refresh6, refresh7, refresh8, refresh9, refresh10, refresh11, refresh12, refresh13, refresh14, refresh15, refresh16, refresh17, refresh18, refresh19, refresh20, 123yuyu, refresh21, refresh22, refresh23, refresh24, refresh25, refresh26, refresh27, refresh28, refresh29
+  Active account     refresh1
+
+── Refresh quota (today) ───────────────
+  refresh1           100/100 left (used 0, since not started)
+  refresh2           100/100 left (used 0, since not started)
+  refresh3           100/100 left (used 0, since not started)
+  refresh4           100/100 left (used 0, since not started)
+  refresh5           100/100 left (used 0, since not started)
+  refresh6           100/100 left (used 0, since not started)
+  refresh7           100/100 left (used 0, since not started)
+  refresh8           100/100 left (used 0, since not started)
+  refresh9           100/100 left (used 0, since not started)
+  refresh10          100/100 left (used 0, since not started)
+  refresh11          100/100 left (used 0, since not started)
+  refresh12          100/100 left (used 0, since not started)
+  refresh13          100/100 left (used 0, since not started)
+  refresh14          100/100 left (used 0, since not started)
+  refresh15          100/100 left (used 0, since not started)
+  refresh16          100/100 left (used 0, since not started)
+  refresh17          100/100 left (used 0, since not started)
+  refresh18          100/100 left (used 0, since not started)
+  refresh19          100/100 left (used 0, since not started)
+  refresh20          100/100 left (used 0, since not started)
+  123yuyu            100/100 left (used 0, since not started)
+  refresh21          100/100 left (used 0, since not started)
+  refresh22          100/100 left (used 0, since not started)
+  refresh23          100/100 left (used 0, since not started)
+  refresh24          100/100 left (used 0, since not started)
+  refresh25          100/100 left (used 0, since not started)
+  refresh26          100/100 left (used 0, since not started)
+  refresh27          100/100 left (used 0, since not started)
+  refresh28          100/100 left (used 0, since not started)
+  refresh29          100/100 left (used 0, since not started)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …9160305395
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/72772422652163987948451208098190889507230689999413106292433038508849160305395
+  ✓ NFT page loaded  …9160305395
+  ✓ Session ready  refresh1  (100/100 left, started 2026-12-10T10:31:16Z)
+  · Refreshing …9160305395  (1/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9160305395  refresh clicked  (8.2s)
+  Quota              99/100 remaining for refresh1
+  · Refreshing …4088137020  (2/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4088137020  refresh clicked  (8.1s)
+  Quota              98/100 remaining for refresh1
+  · Refreshing …5576779277  (3/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5576779277  refresh clicked  (8.5s)
+  Quota              97/100 remaining for refresh1
+  · Refreshing …8840451572  (4/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …8840451572  refresh clicked  (7.9s)
+  Quota              96/100 remaining for refresh1
+  · Refreshing …2218774808  (5/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2218774808  refresh clicked  (8.7s)
+  Quota              95/100 remaining for refresh1
+  · Refreshing …1791163512  (6/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1791163512  refresh clicked  (8.6s)
+  Quota              94/100 remaining for refresh1
+  · Refreshing …9565579604  (7/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9565579604  refresh clicked  (8.1s)
+  Quota              93/100 remaining for refresh1
+  · Refreshing …3133352022  (8/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3133352022  refresh clicked  (7.9s)
+  Quota              92/100 remaining for refresh1
+  · Refreshing …9114506873  (9/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9114506873  refresh clicked  (8.2s)
+  Quota              91/100 remaining for refresh1
+  · Refreshing …0140965747  (10/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0140965747  refresh clicked  (7.9s)
+  Quota              90/100 remaining for refresh1
+  · Refreshing …2023713819  (11/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …2023713819  refresh clicked  (8.3s)
+  Quota              89/100 remaining for refresh1
+  · Refreshing …9327049259  (12/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9327049259  refresh clicked  (8.5s)
+  Quota              88/100 remaining for refresh1
+  · Refreshing …0822743079  (13/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0822743079  refresh clicked  (7.9s)
+  Quota              87/100 remaining for refresh1
+  · Refreshing …7291054040  (14/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7291054040  refresh clicked  (8.4s)
+  Quota              86/100 remaining for refresh1
+  · Refreshing …3956189364  (15/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3956189364  refresh clicked  (7.9s)
+  Quota              85/100 remaining for refresh1
+  · Refreshing …5663986683  (16/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …5663986683  refresh clicked  (8.0s)
+  Quota              84/100 remaining for refresh1
+  · Refreshing …1691615506  (17/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1691615506  refresh clicked  (8.4s)
+  Quota              83/100 remaining for refresh1
+  · Refreshing …7845294908  (18/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7845294908  refresh clicked  (8.3s)
+  Quota              82/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.4s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …4086048413
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/19550931171341009769079804062280509653867004426084345056444862594514086048413
+  ✓ NFT page loaded  …4086048413
+  ✓ Session ready  refresh1  (82/100 left, started 2026-12-10T10:31:16Z)
+  · Refreshing …4086048413  (19/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4086048413  refresh clicked  (8.4s)
+  Quota              81/100 remaining for refresh1
+  · Refreshing …9751891077  (20/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …9751891077  refresh clicked  (8.3s)
+  Quota              80/100 remaining for refresh1
+  · Refreshing …0250837677  (21/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0250837677  refresh clicked  (8.1s)
+  Quota              79/100 remaining for refresh1
+  · Refreshing …7126117701  (22/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7126117701  refresh clicked  (8.5s)
+  Quota              78/100 remaining for refresh1
+  · Refreshing …4022934243  (23/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …4022934243  refresh clicked  (8.3s)
+  Quota              77/100 remaining for refresh1
+  · Refreshing …1501370957  (24/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1501370957  refresh clicked  (8.7s)
+  Quota              76/100 remaining for refresh1
+  · Refreshing …1557644852  (25/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …1557644852  refresh clicked  (8.2s)
+  Quota              75/100 remaining for refresh1
+  · Refreshing …3839511085  (26/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3839511085  refresh clicked  (7.9s)
+  Quota              74/100 remaining for refresh1
+  · Refreshing …0243162846  (27/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …0243162846  refresh clicked  (8.4s)
+  Quota              73/100 remaining for refresh1
+  · Refreshing …7801837941  (28/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …7801837941  refresh clicked  (8.0s)
+  Quota              72/100 remaining for refresh1
+  · Refreshing …3516964620  (29/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …3516964620  refresh clicked  (8.0s)
+  Quota              71/100 remaining for refresh1
+  · Refreshing …6814004196  (30/204)  (account: refresh1)
+    · BscScan says: We've queued this item for an update, please check back later.
+  ✓ …6814004196  refresh clicked  (8.6s)
+  Quota              70/100 remaining for refresh1
+  · Refreshing …6984498462  (31/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6984498462  refresh clicked  (9.0s)
+  Quota              69/100 remaining for refresh1
+  · Refreshing …9594657456  (32/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9594657456  refresh clicked  (7.9s)
+  Quota              68/100 remaining for refresh1
+  · Refreshing …3922889836  (33/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3922889836  refresh clicked  (8.6s)
+  Quota              67/100 remaining for refresh1
+  · Refreshing …0384089849  (34/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0384089849  refresh clicked  (8.2s)
+  Quota              66/100 remaining for refresh1
+  · Refreshing …3452432180  (35/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3452432180  refresh clicked  (8.1s)
+  Quota              65/100 remaining for refresh1
+  · Refreshing …2353788214  (36/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2353788214  refresh clicked  (8.3s)
+  Quota              64/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.4s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  ✓ Session recovered from Chrome profile  refresh1
+  · Step 2/3  Open first token NFT page  …5271313322
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/66904109941676870183272692303003900162271537216816383602961879703385271313322
+  ✓ NFT page loaded  …5271313322
+  ✓ Session ready  refresh1  (64/100 left, started 2026-12-10T10:31:16Z)
+  · Refreshing …5271313322  (37/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5271313322  refresh clicked  (8.6s)
+  Quota              63/100 remaining for refresh1
+  · Refreshing …0987940944  (38/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0987940944  refresh clicked  (8.5s)
+  Quota              62/100 remaining for refresh1
+  · Refreshing …8850696929  (39/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8850696929  refresh clicked  (8.6s)
+  Quota              61/100 remaining for refresh1
+  · Refreshing …9108652888  (40/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9108652888  refresh clicked  (8.2s)
+  Quota              60/100 remaining for refresh1
+  · Refreshing …8542027881  (41/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8542027881  refresh clicked  (8.2s)
+  Quota              59/100 remaining for refresh1
+  · Refreshing …5927341073  (42/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5927341073  refresh clicked  (8.3s)
+  Quota              58/100 remaining for refresh1
+  · Refreshing …7301431367  (43/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7301431367  refresh clicked  (8.3s)
+  Quota              57/100 remaining for refresh1
+  · Refreshing …7567045294  (44/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7567045294  refresh clicked  (8.2s)
+  Quota              56/100 remaining for refresh1
+  · Refreshing …4857312957  (45/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4857312957  refresh clicked  (7.9s)
+  Quota              55/100 remaining for refresh1
+  · Refreshing …5347602651  (46/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5347602651  refresh clicked  (8.5s)
+  Quota              54/100 remaining for refresh1
+  · Refreshing …8832250336  (47/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8832250336  refresh clicked  (8.0s)
+  Quota              53/100 remaining for refresh1
+  · Refreshing …5890200994  (48/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5890200994  refresh clicked  (8.1s)
+  Quota              52/100 remaining for refresh1
+  · Refreshing …4271491790  (49/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4271491790  refresh clicked  (8.4s)
+  Quota              51/100 remaining for refresh1
+  · Refreshing …6861744260  (50/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6861744260  refresh clicked  (8.3s)
+  Quota              50/100 remaining for refresh1
+  · Refreshing …5046135047  (51/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5046135047  refresh clicked  (8.3s)
+  Quota              49/100 remaining for refresh1
+  · Refreshing …8152848275  (52/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8152848275  refresh clicked  (9.0s)
+  Quota              48/100 remaining for refresh1
+  · Refreshing …9210812189  (53/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9210812189  refresh clicked  (8.4s)
+  Quota              47/100 remaining for refresh1
+  · Refreshing …9399022713  (54/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9399022713  refresh clicked  (8.7s)
+  Quota              46/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Proactive restart failed — TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.006; will recover on the next token
+  · Refreshing …5908030413  (55/204)  (account: refresh1)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Browser error (TimeoutException) — restarting Chrome (1/2)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Cloudflare challenge on account page — cannot confirm session for refresh1
+  ⚠ Saved cookies did not restore session for refresh1
+  ⚠ Saved session unavailable for refresh1 — full login required
+  · Logging in  refresh1
+  · Step 1/3  Selenium login  refresh1
+  · Login attempt 1/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Unexpected error on …5908030413 — TimeoutException: Message: timeout: Timed out receiving message from renderer: 35.000
+  ✗ …5908030413  (153.0s)  TimeoutException: Message: timeout: Timed out receiving message from renderer: 35.000
+  · Refreshing …8104240151  (56/204)  (account: refresh1)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Cloudflare challenge on account page — cannot confirm session for refresh1
+  ⚠ Saved cookies did not restore session for refresh1
+  ⚠ Saved session unavailable for refresh1 — full login required
+  · Logging in  refresh1
+  · Step 1/3  Selenium login  refresh1
+  · Login attempt 1/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Browser error (TimeoutException) — restarting Chrome (1/2)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Unexpected error on …8104240151 — TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.001
+  ✗ …8104240151  (136.5s)  TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.001
+  · Refreshing …8142805853  (57/204)  (account: refresh1)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Browser error (TimeoutException) — restarting Chrome (1/2)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Unexpected error on …8142805853 — TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.007
+  ✗ …8142805853  (101.2s)  TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.007
+  · Refreshing …0248019522  (58/204)  (account: refresh1)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ✓ Logged in via saved cookies  refresh1
+  · Step 2/3  Open first token NFT page  …0248019522
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/102614352986488783239913104787301271560982328264441617894909917948060248019522
+  ✓ NFT page loaded  …0248019522
+  ✓ Session ready  refresh1  (46/100 left, started 2026-12-10T10:31:16Z)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0248019522  refresh clicked  (43.8s)
+  Quota              45/100 remaining for refresh1
+  · Refreshing …2396832515  (59/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2396832515  refresh clicked  (7.9s)
+  Quota              44/100 remaining for refresh1
+  · Refreshing …0434922022  (60/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0434922022  refresh clicked  (8.3s)
+  Quota              43/100 remaining for refresh1
+  · Refreshing …4291202474  (61/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4291202474  refresh clicked  (9.0s)
+  Quota              42/100 remaining for refresh1
+  · Refreshing …0025247692  (62/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0025247692  refresh clicked  (7.8s)
+  Quota              41/100 remaining for refresh1
+  · Refreshing …2299518267  (63/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2299518267  refresh clicked  (8.0s)
+  Quota              40/100 remaining for refresh1
+  · Refreshing …2390130045  (64/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2390130045  refresh clicked  (8.1s)
+  Quota              39/100 remaining for refresh1
+  · Refreshing …4014919828  (65/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4014919828  refresh clicked  (9.5s)
+  Quota              38/100 remaining for refresh1
+  · Refreshing …4094699531  (66/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4094699531  refresh clicked  (8.0s)
+  Quota              37/100 remaining for refresh1
+  · Refreshing …8946783388  (67/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8946783388  refresh clicked  (8.3s)
+  Quota              36/100 remaining for refresh1
+  · Refreshing …8703037465  (68/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8703037465  refresh clicked  (7.9s)
+  Quota              35/100 remaining for refresh1
+  · Refreshing …8457239811  (69/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8457239811  refresh clicked  (7.9s)
+  Quota              34/100 remaining for refresh1
+  · Refreshing …7972696468  (70/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7972696468  refresh clicked  (8.9s)
+  Quota              33/100 remaining for refresh1
+  · Refreshing …7090004342  (71/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7090004342  refresh clicked  (8.3s)
+  Quota              32/100 remaining for refresh1
+  · Refreshing …9484489744  (72/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9484489744  refresh clicked  (9.4s)
+  Quota              31/100 remaining for refresh1
+  · Refreshing …1390522740  (73/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1390522740  refresh clicked  (9.3s)
+  Quota              30/100 remaining for refresh1
+  · Refreshing …6734246696  (74/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6734246696  refresh clicked  (8.5s)
+  Quota              29/100 remaining for refresh1
+  · Refreshing …1491104988  (75/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1491104988  refresh clicked  (9.7s)
+  Quota              28/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Cloudflare challenge on account page — cannot confirm session for refresh1
+  ⚠ Saved cookies did not restore session for refresh1
+  ⚠ Saved session unavailable for refresh1 — full login required
+  · Logging in  refresh1
+  · Step 1/3  Selenium login  refresh1
+  · Login attempt 1/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Reloading login page after connection error
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  · Waiting for login  refresh1  (up to 5s, no action needed if browser already signed in)
+  ⚠ Login not detected for refresh1 (unattended — will retry)
+  · Login attempt 2/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Reloading login page after connection error
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  · Waiting for login  refresh1  (up to 5s, no action needed if browser already signed in)
+  ⚠ Login not detected for refresh1 (unattended — will retry)
+  · Login attempt 3/5  refresh1
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Reloading login page after connection error
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh1  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ⚠ Proactive restart failed — TimeoutException: Message: timeout: Timed out receiving message from renderer: 35.000; will recover on the next token
+  · Refreshing …6932578175  (76/204)  (account: refresh1)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ⚠ Browser error (TimeoutException) — restarting Chrome (1/2)
+  ⚠ Cleaned up 1 stale Chrome process(es)
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ✓ Logged in via saved cookies  refresh1
+  · Step 2/3  Open first token NFT page  …6932578175
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/69154871914190445534089595480050103136084212513666475845269829786166932578175
+  ✓ NFT page loaded  …6932578175
+  ✓ Session ready  refresh1  (28/100 left, started 2026-12-10T10:31:16Z)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6932578175  refresh clicked  (81.6s)
+  Quota              27/100 remaining for refresh1
+  · Refreshing …0228552486  (77/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0228552486  refresh clicked  (8.2s)
+  Quota              26/100 remaining for refresh1
+  · Refreshing …3436318519  (78/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3436318519  refresh clicked  (8.3s)
+  Quota              25/100 remaining for refresh1
+  · Refreshing …0245006364  (79/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0245006364  refresh clicked  (8.0s)
+  Quota              24/100 remaining for refresh1
+  · Refreshing …8297512596  (80/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8297512596  refresh clicked  (8.3s)
+  Quota              23/100 remaining for refresh1
+  · Refreshing …1373351005  (81/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1373351005  refresh clicked  (8.1s)
+  Quota              22/100 remaining for refresh1
+  · Refreshing …7180130279  (82/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7180130279  refresh clicked  (8.1s)
+  Quota              21/100 remaining for refresh1
+  · Refreshing …4010971479  (83/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4010971479  refresh clicked  (8.3s)
+  Quota              20/100 remaining for refresh1
+  · Refreshing …4353627494  (84/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4353627494  refresh clicked  (8.3s)
+  Quota              19/100 remaining for refresh1
+  · Refreshing …3288932852  (85/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3288932852  refresh clicked  (7.8s)
+  Quota              18/100 remaining for refresh1
+  · Refreshing …4239235282  (86/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4239235282  refresh clicked  (8.2s)
+  Quota              17/100 remaining for refresh1
+  · Refreshing …7907400809  (87/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7907400809  refresh clicked  (8.5s)
+  Quota              16/100 remaining for refresh1
+  · Refreshing …8346877376  (88/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8346877376  refresh clicked  (8.4s)
+  Quota              15/100 remaining for refresh1
+  · Refreshing …3442132967  (89/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3442132967  refresh clicked  (8.0s)
+  Quota              14/100 remaining for refresh1
+  · Refreshing …9021989332  (90/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9021989332  refresh clicked  (8.0s)
+  Quota              13/100 remaining for refresh1
+  · Refreshing …2833117637  (91/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2833117637  refresh clicked  (7.8s)
+  Quota              12/100 remaining for refresh1
+  · Refreshing …7066017814  (92/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7066017814  refresh clicked  (8.0s)
+  Quota              11/100 remaining for refresh1
+  · Refreshing …0161746644  (93/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0161746644  refresh clicked  (8.7s)
+  Quota              10/100 remaining for refresh1
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.4s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+  · Chrome profile has no live session for refresh1 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh1 before Selenium login
+  ✓ Logged in via saved cookies  refresh1
+  · Step 2/3  Open first token NFT page  …9371910236
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/29178947250268670027822812850156364028408854073558995364711563085129371910236
+  ✓ NFT page loaded  …9371910236
+  ✓ Session ready  refresh1  (10/100 left, started 2026-12-10T10:31:16Z)
+  · Refreshing …9371910236  (94/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9371910236  refresh clicked  (8.1s)
+  Quota              9/100 remaining for refresh1
+  · Refreshing …2021851610  (95/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2021851610  refresh clicked  (8.5s)
+  Quota              8/100 remaining for refresh1
+  · Refreshing …9952892641  (96/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9952892641  refresh clicked  (7.9s)
+  Quota              7/100 remaining for refresh1
+  · Refreshing …2737540169  (97/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2737540169  refresh clicked  (8.7s)
+  Quota              6/100 remaining for refresh1
+  · Refreshing …4250180299  (98/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4250180299  refresh clicked  (8.6s)
+  Quota              5/100 remaining for refresh1
+  · Refreshing …8905889787  (99/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8905889787  refresh clicked  (8.6s)
+  Quota              4/100 remaining for refresh1
+  · Refreshing …9302879658  (100/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9302879658  refresh clicked  (8.3s)
+  Quota              3/100 remaining for refresh1
+  · Refreshing …1498639193  (101/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1498639193  refresh clicked  (7.9s)
+  Quota              2/100 remaining for refresh1
+  · Refreshing …7592360648  (102/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7592360648  refresh clicked  (8.0s)
+  Quota              1/100 remaining for refresh1
+  · Refreshing …2547681522  (103/204)  (account: refresh1)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2547681522  refresh clicked  (8.3s)
+  Quota              0/100 remaining for refresh1
+  · Refresh quota used up — rotating account
+  ⚠ Rotated to refresh2 (quota used up)
+  · Switching browser session to refresh2
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  · Chrome profile has no live session for refresh2 (landed on https://bscscan.com/login)
+  ⚠ Saved session unavailable for refresh2 — full login required
+  · Logging in  refresh2
+  · Step 1/3  Selenium login  refresh2
+  · Login attempt 1/5  refresh2
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh2  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ✓ Logged in as refresh2
+  ✓ Login successful  refresh2  (14.1s)
+  ✓ Session ready  refresh2  (100/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …1495866170  (104/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1495866170  refresh clicked  (8.2s)
+  Quota              99/100 remaining for refresh2
+  · Refreshing …4514989743  (105/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4514989743  refresh clicked  (8.3s)
+  Quota              98/100 remaining for refresh2
+  · Refreshing …0293240867  (106/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0293240867  refresh clicked  (7.9s)
+  Quota              97/100 remaining for refresh2
+  · Refreshing …9935837868  (107/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9935837868  refresh clicked  (8.0s)
+  Quota              96/100 remaining for refresh2
+  · Refreshing …3450682021  (108/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3450682021  refresh clicked  (8.3s)
+  Quota              95/100 remaining for refresh2
+  · Refreshing …4712202562  (109/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4712202562  refresh clicked  (8.3s)
+  Quota              94/100 remaining for refresh2
+  · Refreshing …6943056775  (110/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6943056775  refresh clicked  (8.0s)
+  Quota              93/100 remaining for refresh2
+  · Refreshing …4333659144  (111/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4333659144  refresh clicked  (8.5s)
+  Quota              92/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …1470540428
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/60223496425542751573285787024197626836576843227008808542087376029371470540428
+  ✓ NFT page loaded  …1470540428
+  ✓ Session ready  refresh2  (92/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …1470540428  (112/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1470540428  refresh clicked  (8.9s)
+  Quota              91/100 remaining for refresh2
+  · Refreshing …9906991745  (113/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9906991745  refresh clicked  (8.3s)
+  Quota              90/100 remaining for refresh2
+  · Refreshing …8517077678  (114/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8517077678  refresh clicked  (7.9s)
+  Quota              89/100 remaining for refresh2
+  · Refreshing …4888020677  (115/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4888020677  refresh clicked  (8.1s)
+  Quota              88/100 remaining for refresh2
+  · Refreshing …6678276725  (116/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6678276725  refresh clicked  (8.2s)
+  Quota              87/100 remaining for refresh2
+  · Refreshing …8834668745  (117/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8834668745  refresh clicked  (8.1s)
+  Quota              86/100 remaining for refresh2
+  · Refreshing …2942370169  (118/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2942370169  refresh clicked  (8.5s)
+  Quota              85/100 remaining for refresh2
+  · Refreshing …4461330498  (119/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4461330498  refresh clicked  (8.1s)
+  Quota              84/100 remaining for refresh2
+  · Refreshing …3122297812  (120/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3122297812  refresh clicked  (8.0s)
+  Quota              83/100 remaining for refresh2
+  · Refreshing …5218567199  (121/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5218567199  refresh clicked  (8.4s)
+  Quota              82/100 remaining for refresh2
+  · Refreshing …0331931426  (122/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0331931426  refresh clicked  (9.5s)
+  Quota              81/100 remaining for refresh2
+  · Refreshing …6454329391  (123/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6454329391  refresh clicked  (8.3s)
+  Quota              80/100 remaining for refresh2
+  · Refreshing …0269065185  (124/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0269065185  refresh clicked  (9.0s)
+  Quota              79/100 remaining for refresh2
+  · Refreshing …8367104465  (125/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8367104465  refresh clicked  (8.3s)
+  Quota              78/100 remaining for refresh2
+  · Refreshing …2636631025  (126/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2636631025  refresh clicked  (8.7s)
+  Quota              77/100 remaining for refresh2
+  · Refreshing …5441769337  (127/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5441769337  refresh clicked  (8.2s)
+  Quota              76/100 remaining for refresh2
+  · Refreshing …5314278046  (128/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5314278046  refresh clicked  (8.0s)
+  Quota              75/100 remaining for refresh2
+  · Refreshing …0007837929  (129/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0007837929  refresh clicked  (8.2s)
+  Quota              74/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …1164056383
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/94956522684959789039473220938621997253227125872667461705852477688141164056383
+  ✓ NFT page loaded  …1164056383
+  ✓ Session ready  refresh2  (74/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …1164056383  (130/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1164056383  refresh clicked  (8.4s)
+  Quota              73/100 remaining for refresh2
+  · Refreshing …7381630625  (131/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7381630625  refresh clicked  (8.2s)
+  Quota              72/100 remaining for refresh2
+  · Refreshing …3494622243  (132/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3494622243  refresh clicked  (8.1s)
+  Quota              71/100 remaining for refresh2
+  · Refreshing …2239029385  (133/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2239029385  refresh clicked  (8.2s)
+  Quota              70/100 remaining for refresh2
+  · Refreshing …9760567210  (134/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9760567210  refresh clicked  (7.7s)
+  Quota              69/100 remaining for refresh2
+  · Refreshing …7378027686  (135/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7378027686  refresh clicked  (8.0s)
+  Quota              68/100 remaining for refresh2
+  · Refreshing …5919171035  (136/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5919171035  refresh clicked  (8.0s)
+  Quota              67/100 remaining for refresh2
+  · Refreshing …6808858546  (137/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6808858546  refresh clicked  (8.2s)
+  Quota              66/100 remaining for refresh2
+  · Refreshing …5768035084  (138/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5768035084  refresh clicked  (8.0s)
+  Quota              65/100 remaining for refresh2
+  · Refreshing …8671455593  (139/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8671455593  refresh clicked  (7.8s)
+  Quota              64/100 remaining for refresh2
+  · Refreshing …4850023686  (140/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4850023686  refresh clicked  (8.6s)
+  Quota              63/100 remaining for refresh2
+  · Refreshing …3889875048  (141/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3889875048  refresh clicked  (8.6s)
+  Quota              62/100 remaining for refresh2
+  · Refreshing …1673973809  (142/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1673973809  refresh clicked  (8.0s)
+  Quota              61/100 remaining for refresh2
+  · Refreshing …6422338816  (143/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6422338816  refresh clicked  (8.5s)
+  Quota              60/100 remaining for refresh2
+  · Refreshing …2765888172  (144/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2765888172  refresh clicked  (7.8s)
+  Quota              59/100 remaining for refresh2
+  · Refreshing …4787421947  (145/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4787421947  refresh clicked  (8.1s)
+  Quota              58/100 remaining for refresh2
+  · Refreshing …6436223863  (146/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6436223863  refresh clicked  (8.2s)
+  Quota              57/100 remaining for refresh2
+  · Refreshing …2886608243  (147/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2886608243  refresh clicked  (8.3s)
+  Quota              56/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …5791411656
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/73731744851568674113596580675788001612924766803600560752732657498025791411656
+  ✓ NFT page loaded  …5791411656
+  ✓ Session ready  refresh2  (56/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …5791411656  (148/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5791411656  refresh clicked  (8.2s)
+  Quota              55/100 remaining for refresh2
+  · Refreshing …7666484251  (149/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7666484251  refresh clicked  (8.8s)
+  Quota              54/100 remaining for refresh2
+  · Refreshing …0543890728  (150/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0543890728  refresh clicked  (7.8s)
+  Quota              53/100 remaining for refresh2
+  · Refreshing …3430046049  (151/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3430046049  refresh clicked  (8.2s)
+  Quota              52/100 remaining for refresh2
+  · Refreshing …2088887264  (152/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2088887264  refresh clicked  (8.4s)
+  Quota              51/100 remaining for refresh2
+  · Refreshing …4800397414  (153/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4800397414  refresh clicked  (8.3s)
+  Quota              50/100 remaining for refresh2
+  · Refreshing …4302217755  (154/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4302217755  refresh clicked  (8.3s)
+  Quota              49/100 remaining for refresh2
+  · Refreshing …3023169755  (155/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3023169755  refresh clicked  (8.5s)
+  Quota              48/100 remaining for refresh2
+  · Refreshing …7148547218  (156/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7148547218  refresh clicked  (8.1s)
+  Quota              47/100 remaining for refresh2
+  · Refreshing …0131412398  (157/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0131412398  refresh clicked  (7.8s)
+  Quota              46/100 remaining for refresh2
+  · Refreshing …2434265624  (158/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2434265624  refresh clicked  (7.9s)
+  Quota              45/100 remaining for refresh2
+  · Refreshing …6624429324  (159/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6624429324  refresh clicked  (8.7s)
+  Quota              44/100 remaining for refresh2
+  · Refreshing …5559830890  (160/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5559830890  refresh clicked  (8.6s)
+  Quota              43/100 remaining for refresh2
+  · Refreshing …9887745952  (161/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9887745952  refresh clicked  (8.9s)
+  Quota              42/100 remaining for refresh2
+  · Refreshing …0013918102  (162/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0013918102  refresh clicked  (8.6s)
+  Quota              41/100 remaining for refresh2
+  · Refreshing …6427280892  (163/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6427280892  refresh clicked  (8.2s)
+  Quota              40/100 remaining for refresh2
+  · Refreshing …0540356669  (164/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0540356669  refresh clicked  (8.2s)
+  Quota              39/100 remaining for refresh2
+  · Refreshing …1271263541  (165/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1271263541  refresh clicked  (8.6s)
+  Quota              38/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  ✓ Session recovered from Chrome profile  refresh2
+  · Step 2/3  Open first token NFT page  …9994871669
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/30193301511760658743624190479056599868502631832901663354210769718969994871669
+  ✓ NFT page loaded  …9994871669
+  ✓ Session ready  refresh2  (38/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …9994871669  (166/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9994871669  refresh clicked  (8.4s)
+  Quota              37/100 remaining for refresh2
+  · Refreshing …0906291700  (167/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0906291700  refresh clicked  (8.1s)
+  Quota              36/100 remaining for refresh2
+  · Refreshing …0467793800  (168/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0467793800  refresh clicked  (8.2s)
+  Quota              35/100 remaining for refresh2
+  · Refreshing …3930126797  (169/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3930126797  refresh clicked  (8.2s)
+  Quota              34/100 remaining for refresh2
+  · Refreshing …6248807598  (170/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6248807598  refresh clicked  (8.4s)
+  Quota              33/100 remaining for refresh2
+  · Refreshing …2733164514  (171/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2733164514  refresh clicked  (8.5s)
+  Quota              32/100 remaining for refresh2
+  · Refreshing …6023383354  (172/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6023383354  refresh clicked  (8.3s)
+  Quota              31/100 remaining for refresh2
+  · Refreshing …2754234266  (173/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2754234266  refresh clicked  (8.2s)
+  Quota              30/100 remaining for refresh2
+  · Refreshing …0415584971  (174/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0415584971  refresh clicked  (7.9s)
+  Quota              29/100 remaining for refresh2
+  · Refreshing …7484146287  (175/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7484146287  refresh clicked  (7.9s)
+  Quota              28/100 remaining for refresh2
+  · Refreshing …7796335038  (176/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7796335038  refresh clicked  (8.1s)
+  Quota              27/100 remaining for refresh2
+  · Refreshing …5630481860  (177/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5630481860  refresh clicked  (8.3s)
+  Quota              26/100 remaining for refresh2
+  · Refreshing …4638243526  (178/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4638243526  refresh clicked  (8.2s)
+  Quota              25/100 remaining for refresh2
+  · Refreshing …2064139936  (179/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2064139936  refresh clicked  (8.0s)
+  Quota              24/100 remaining for refresh2
+  · Refreshing …8667813262  (180/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8667813262  refresh clicked  (8.5s)
+  Quota              23/100 remaining for refresh2
+  · Refreshing …4041833361  (181/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4041833361  refresh clicked  (8.6s)
+  Quota              22/100 remaining for refresh2
+  · Refreshing …5153295340  (182/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5153295340  refresh clicked  (8.3s)
+  Quota              21/100 remaining for refresh2
+  · Refreshing …4384875867  (183/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4384875867  refresh clicked  (8.0s)
+  Quota              20/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  · Trying saved cookies for refresh2 before Selenium login
+  ✓ Logged in via saved cookies  refresh2
+  · Step 2/3  Open first token NFT page  …6522710313
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/51194768778223202950656011386713912491150767799568835513507690799996522710313
+  ✓ NFT page loaded  …6522710313
+  ✓ Session ready  refresh2  (20/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …6522710313  (184/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6522710313  refresh clicked  (8.3s)
+  Quota              19/100 remaining for refresh2
+  · Refreshing …8620038986  (185/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8620038986  refresh clicked  (8.0s)
+  Quota              18/100 remaining for refresh2
+  · Refreshing …9220470171  (186/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9220470171  refresh clicked  (8.2s)
+  Quota              17/100 remaining for refresh2
+  · Refreshing …3849718415  (187/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3849718415  refresh clicked  (8.4s)
+  Quota              16/100 remaining for refresh2
+  · Refreshing …2880651361  (188/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …2880651361  refresh clicked  (7.8s)
+  Quota              15/100 remaining for refresh2
+  · Refreshing …3757647600  (189/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3757647600  refresh clicked  (8.1s)
+  Quota              14/100 remaining for refresh2
+  · Refreshing …6631069848  (190/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6631069848  refresh clicked  (7.9s)
+  Quota              13/100 remaining for refresh2
+  · Refreshing …6844937566  (191/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6844937566  refresh clicked  (8.0s)
+  Quota              12/100 remaining for refresh2
+  · Refreshing …3406133555  (192/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …3406133555  refresh clicked  (8.1s)
+  Quota              11/100 remaining for refresh2
+  · Refreshing …8177015740  (193/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8177015740  refresh clicked  (8.2s)
+  Quota              10/100 remaining for refresh2
+  · Refreshing …1889993715  (194/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …1889993715  refresh clicked  (8.3s)
+  Quota              9/100 remaining for refresh2
+  · Refreshing …9411388624  (195/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9411388624  refresh clicked  (8.2s)
+  Quota              8/100 remaining for refresh2
+  · Refreshing …6183161295  (196/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6183161295  refresh clicked  (8.3s)
+  Quota              7/100 remaining for refresh2
+  · Refreshing …6237688213  (197/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …6237688213  refresh clicked  (7.9s)
+  Quota              6/100 remaining for refresh2
+  · Refreshing …8864688621  (198/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8864688621  refresh clicked  (8.0s)
+  Quota              5/100 remaining for refresh2
+  · Refreshing …0522050824  (199/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0522050824  refresh clicked  (8.4s)
+  Quota              4/100 remaining for refresh2
+  · Refreshing …4887714087  (200/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4887714087  refresh clicked  (8.8s)
+  Quota              3/100 remaining for refresh2
+  · Refreshing …7785750085  (201/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …7785750085  refresh clicked  (8.0s)
+  Quota              2/100 remaining for refresh2
+  · Proactive browser restart after 18 tokens
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh2  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.3s, cached chromedriver)
+  · Checking Chrome profile session for refresh2
+  · Chrome profile has no live session for refresh2 (landed on https://bscscan.com/login)
+  · Trying saved cookies for refresh2 before Selenium login
+  ✓ Logged in via saved cookies  refresh2
+  · Step 2/3  Open first token NFT page  …4418140642
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/99441465823264727156737173624553684287133095049704958721056377005284418140642
+  ✓ NFT page loaded  …4418140642
+  ✓ Session ready  refresh2  (2/100 left, started 2026-12-10T11:10:39Z)
+  · Refreshing …4418140642  (202/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …4418140642  refresh clicked  (8.1s)
+  Quota              1/100 remaining for refresh2
+  · Refreshing …9689726464  (203/204)  (account: refresh2)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …9689726464  refresh clicked  (8.0s)
+  Quota              0/100 remaining for refresh2
+  · Refresh quota used up — rotating account
+  ⚠ Rotated to refresh3 (quota used up)
+  · Switching browser session to refresh3
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh3  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh3
+  · Chrome profile has no live session for refresh3 (landed on https://bscscan.com/login)
+  ⚠ Saved session unavailable for refresh3 — full login required
+  · Logging in  refresh3
+  · Step 1/3  Selenium login  refresh3
+  · Login attempt 1/5  refresh3
+  · Login page open  https://bscscan.com/login
+  ✓ Filled username/password for refresh3  (remember me)
+  · Waiting for Turnstile (complete captcha in browser if shown)...
+  ✓ Turnstile completed (3.0s)
+  · Clicking LOGIN...
+  ✓ Logged in as refresh3
+  ✓ Login successful  refresh3  (14.4s)
+  ✓ Session ready  refresh3  (100/100 left, started 2026-12-10T11:35:53Z)
+  · Refreshing …0519105432  (204/204)  (account: refresh3)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …0519105432  refresh clicked  (8.3s)
+  Quota              99/100 remaining for refresh3
+  · Retry pass 1/1: 3 failed token(s) after 30s
+  · Refreshing …5908030413  (1/3)  [retry 1]  (account: refresh3)
+  ⚠ Chrome driver not responding — restarting
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh3  (Default)
+  · Chrome version_main  158
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh3
+  ✓ Session recovered from Chrome profile  refresh3
+  · Step 2/3  Open first token NFT page  …5908030413
+  ·            https://bscscan.com/nft/0xF8646A3Ca093e97Bb404c3b25e675C0394DD5b30/94548807914363645673719061759965299613338983012982987865022736261515908030413
+  ✓ NFT page loaded  …5908030413
+  ✓ Session ready  refresh3  (99/100 left, started 2026-12-10T11:35:53Z)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …5908030413  refresh clicked  (19.7s)
+  Quota              98/100 remaining for refresh3
+  · Refreshing …8104240151  (2/3)  [retry 1]  (account: refresh3)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8104240151  refresh clicked  (8.1s)
+  Quota              97/100 remaining for refresh3
+  · Refreshing …8142805853  (3/3)  [retry 1]  (account: refresh3)
+    · BscScan says: 📢 Maintenance in progress, block data might not be up to date
+  ✓ …8142805853  refresh clicked  (8.6s)
+  Quota              96/100 remaining for refresh3
+
+── Refresh results ─────────────────────
+  Succeeded          204
+  Failed             0
+  Not attempted      0
+  Total              204
+
+══════════════════════════════════════════════════
+  Workflow complete
+══════════════════════════════════════════════════
+=== exit 0 at 2026-12-10 19:37:29.745957 ===
