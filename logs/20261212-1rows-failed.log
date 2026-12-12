@@ -1,0 +1,76 @@
+=== refresh run: 2026-12-12 18:30:00.620218 ===
+repo=/Users/admin/refresh-metadata/refresh-metadata-tool
+python=/Library/Developer/CommandLineTools/usr/bin/python3 (3.9.6)
+args=<full pipeline>
+
+══════════════════════════════════════════════════
+  BscScan Metadata Workflow
+══════════════════════════════════════════════════
+
+── Step 1: Update tokens.csv from Google Sheet ─────
+
+  ▸ Fetch shared token sheet (CSV export)
+  ✓ Pulled 1 token ids from sheet 1OgtsuOP2eKQays_mWAzVK2eRoQKP1QYVRsquGOafH7w (gid=0)
+
+── Run inputs ──────────────────────────
+  Tokens in CSV      1
+
+── Step 2: Ensure starting crawl cookie (account 1) 
+  Account pool       refresh1
+  · Re-logging in 1 account(s) via Selenium (steps 1→2→3)
+  · First tokenId  22770690991417977851121089247073810271666079377510285307074799641614865953370  (from tokens.csv)
+  · [1/1] refresh1
+  · Chrome profile  /Users/admin/.refresh/chrome-bscscan/profiles/refresh1  (Default)
+  · Chrome version_main  159
+  · Chrome started  (1.2s, cached chromedriver)
+  · Checking Chrome profile session for refresh1
+Traceback (most recent call last):
+  File "/Users/admin/refresh-metadata/refresh-metadata-tool/run_workflow.py", line 273, in <module>
+    main()
+  File "/Users/admin/refresh-metadata/refresh-metadata-tool/run_workflow.py", line 198, in main
+    ensure_cookies(1)
+  File "/Users/admin/refresh-metadata/refresh-metadata-tool/run_workflow.py", line 137, in ensure_cookies
+    login.capture_account(pool, username, creds["password"], token_id, driver=None)
+  File "/Users/admin/refresh-metadata/refresh-metadata-tool/accounts/login.py", line 1004, in capture_account
+    reset_browser_session(driver)
+  File "/Users/admin/refresh-metadata/refresh-metadata-tool/accounts/login.py", line 454, in reset_browser_session
+    driver.get(LOGIN_URL)
+  File "/Users/admin/Library/Python/3.9/lib/python/site-packages/undetected_chromedriver/__init__.py", line 665, in get
+    return super().get(url)
+  File "/Users/admin/Library/Python/3.9/lib/python/site-packages/selenium/webdriver/remote/webdriver.py", line 483, in get
+    self.execute(Command.GET, {"url": url})
+  File "/Users/admin/Library/Python/3.9/lib/python/site-packages/selenium/webdriver/remote/webdriver.py", line 458, in execute
+    self.error_handler.check_response(response)
+  File "/Users/admin/Library/Python/3.9/lib/python/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: timeout: Timed out receiving message from renderer: -0.001
+  (Session info: chrome=159.0.8154.58)
+Stacktrace:
+0   undetected_chromedriver             0x000000010b32bf3a undetected_chromedriver + 3571514
+1   undetected_chromedriver             0x000000010b6eef15 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 166933
+2   undetected_chromedriver             0x000000010b6e295c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 116316
+3   undetected_chromedriver             0x000000010b6e2712 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 115730
+4   undetected_chromedriver             0x000000010b6e0d16 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 109078
+5   undetected_chromedriver             0x000000010b6e12af __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 110511
+6   undetected_chromedriver             0x000000010b6eb246 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 151366
+7   undetected_chromedriver             0x000000010b6f9d9d __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 211613
+8   undetected_chromedriver             0x000000010b6ff61b __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 234267
+9   undetected_chromedriver             0x000000010b6d0880 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 42368
+10  undetected_chromedriver             0x000000010b6e18dc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 112092
+11  undetected_chromedriver             0x000000010b6f9c80 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 211328
+12  undetected_chromedriver             0x000000010b76702b __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 658731
+13  undetected_chromedriver             0x000000010b6d0880 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 42368
+14  undetected_chromedriver             0x000000010b72388b __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 382347
+15  undetected_chromedriver             0x000000010b7242f1 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 385009
+16  undetected_chromedriver             0x000000010b2f50eb undetected_chromedriver + 3346667
+17  undetected_chromedriver             0x000000010b2f90b6 undetected_chromedriver + 3362998
+18  undetected_chromedriver             0x000000010b2d927e undetected_chromedriver + 3232382
+19  undetected_chromedriver             0x000000010b2f9b82 undetected_chromedriver + 3365762
+20  undetected_chromedriver             0x000000010b2cc03a undetected_chromedriver + 3178554
+21  undetected_chromedriver             0x000000010b3186e8 undetected_chromedriver + 3491560
+22  undetected_chromedriver             0x000000010b31887c undetected_chromedriver + 3491964
+23  undetected_chromedriver             0x000000010b32bbe6 undetected_chromedriver + 3570662
+24  libsystem_pthread.dylib             0x00007ff811a59e05 _pthread_start + 115
+25  libsystem_pthread.dylib             0x00007ff811a55857 thread_start + 15
+
+=== exit 1 at 2026-12-12 18:31:16.405873 ===
