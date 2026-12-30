@@ -174,7 +174,7 @@ class AccountPool:
         self.save()
         print(f"Marked {username} {usage}-exhausted until {entry[EXHAUSTED_FIELDS[usage]]}")
 
-    def init_refresh_usage(self, username, limit=REFRESH_TOKENS_PER_COOKIE):
+    def init_refresh_usage(self, username, limit=REFRESH_TOKENS_PER_COOKIE, save=True):
         """Create or roll over daily refresh quota for the account."""
         entry = self.session(username)
         today = _utc_day()
@@ -189,7 +189,8 @@ class AccountPool:
             }
             entry.pop("cookie", None)
             entry.pop("userAgent", None)
-            self.save()
+            if save:
+                self.save()
         return entry[REFRESH_USAGE_FIELD]
 
     def get_refresh_usage(self, username, limit=REFRESH_TOKENS_PER_COOKIE):
@@ -251,7 +252,19 @@ class AccountPool:
 
     def init_pool_refresh_usage(self, usernames=None, limit=REFRESH_TOKENS_PER_COOKIE):
         names = usernames or self.pool_usernames()
-        return {username: self.init_refresh_usage(username, limit=limit) for username in names}
+        today = _utc_day()
+        needs_save = any(
+            (self.session(username).get(REFRESH_USAGE_FIELD) or {}).get("day") != today
+            or "remaining" not in (self.session(username).get(REFRESH_USAGE_FIELD) or {})
+            for username in names
+        )
+        result = {
+            username: self.init_refresh_usage(username, limit=limit, save=False)
+            for username in names
+        }
+        if needs_save:
+            self.save()
+        return result
 
     def save_session(self, username, cookie, user_agent=None, clear_exhaustion=True):
         entry = self.session(username)

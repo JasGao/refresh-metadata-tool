@@ -63,10 +63,19 @@ else
   RUN_STATUS="failed"
 fi
 
-COMMIT_TITLE="${RUN_DATE}-${TOKEN_COUNT}rows-${RUN_STATUS}"
+BASE_TITLE="${RUN_DATE}-${TOKEN_COUNT}rows-${RUN_STATUS}"
+COMMIT_TITLE="$BASE_TITLE"
 FINAL_LOG="$REPO_DIR/logs/${COMMIT_TITLE}.log"
 
 if [ "$LOG_FILE" != "$FINAL_LOG" ]; then
+  if [ -e "$FINAL_LOG" ]; then
+    suffix=2
+    while [ -e "$REPO_DIR/logs/${BASE_TITLE}-${suffix}.log" ]; do
+      suffix=$((suffix + 1))
+    done
+    COMMIT_TITLE="${BASE_TITLE}-${suffix}"
+    FINAL_LOG="$REPO_DIR/logs/${COMMIT_TITLE}.log"
+  fi
   mv "$LOG_FILE" "$FINAL_LOG"
   LOG_FILE="$FINAL_LOG"
 fi

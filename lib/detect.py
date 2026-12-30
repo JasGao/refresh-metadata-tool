@@ -26,6 +26,11 @@ RATE_LIMIT_PHRASES = (
     "rate limit",
 )
 
+MAINTENANCE_RE = re.compile(
+    r"<title>[^<]*maintenance mode|under maintenance|scheduled maintenance",
+    re.I,
+)
+
 
 def is_cloudflare_html(html):
     """True if the page HTML looks like a Cloudflare interstitial or block page."""
@@ -36,3 +41,8 @@ def is_rate_limited_text(text):
     """True if the page text signals a BscScan daily/rate limit."""
     lowered = (text or "").lower()
     return any(phrase in lowered for phrase in RATE_LIMIT_PHRASES)
+
+
+def is_maintenance_html(html):
+    """True if BscScan returned a Maintenance Mode page."""
+    return bool(MAINTENANCE_RE.search(html or ""))

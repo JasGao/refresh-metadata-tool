@@ -36,7 +36,7 @@ sys.path.insert(0, PROJECT_ROOT)
 
 import accounts.login as account_login
 from accounts.pool import AccountPool, DEFAULT_USER_AGENT, USAGE_CRAWL
-from lib.detect import is_cloudflare_html, is_rate_limited_text
+from lib.detect import is_cloudflare_html, is_maintenance_html, is_rate_limited_text
 from lib.log_util import banner, fail, info, kv, ok, short_token, summary, warn
 from lib.pool_config import configure_pool_allowed
 from lib.paths import CRAWL_OUTPUT_DIR
@@ -89,6 +89,8 @@ HTTP_SESSION.mount("http://", _adapter)
 # After a BscScan 429 every worker pauses this long before its next request,
 # instead of 50 threads retrying into the same throttle.
 THROTTLE_PAUSE_SECONDS = float(os.environ.get("CRAWL_THROTTLE_PAUSE", "20"))
+MAINTENANCE_PAUSE_SECONDS = float(os.environ.get("CRAWL_MAINTENANCE_PAUSE", "30"))
+MAINTENANCE_RETRIES = int(os.environ.get("CRAWL_MAINTENANCE_RETRIES", "2"))
 
 pool = AccountPool()
 active_account = None
@@ -101,6 +103,7 @@ user_agent = DEFAULT_USER_AGENT
 # without a cookie means a Turnstile login inside the lock.
 cookie_generation = 0
 cloudflare_challenged = False
+maintenance_detected = False
 cookie_lock = threading.RLock()
 throttle_until = 0.0
 
@@ -215,11 +218,11 @@ def respect_throttle():
         time.sleep(delay)
 
 
-def note_throttled(seconds=THROTTLE_PAUSE_SECONDS):
+def note_throttled(seconds=THROTTLE_PAUSE_SECONDS, reason="BscScan throttling (HTTP 429)"):
     global throttle_until
     with cookie_lock:
         if throttle_until < time.monotonic():
-            warn(f"BscScan throttling (HTTP 429) — pausing all workers {seconds:.0f}s", indent=4)
+            warn(f"{reason} — pausing all workers {seconds:.0f}s", indent=4)
         throttle_until = max(throttle_until, time.monotonic() + seconds)
 
 
@@ -286,8 +289,10 @@ def parse_bscscan_props(html):
 
 
 def fetch_bscscan(token_id):
-    # Retry on Cloudflare/rate-limits/503 until rotation exhausts the pool
-    # (recursion replaced with a loop to avoid stack growth).
+    global maintenance_detected
+    # Retry on Cloudflare/rate-limits/503/maintenance until rotation exhausts
+    # the pool (recursion replaced with a loop to avoid stack growth).
+    maintenance_attempts = 0
     while True:
         respect_throttle()
         with cookie_lock:
@@ -319,6 +324,16 @@ def fetch_bscscan(token_id):
             raise RuntimeError(f"bscscan: {describe_error(error)}") from error
 
         if 'id="collapseProperties"' not in html:
+            if is_maintenance_html(html):
+                if maintenance_attempts < MAINTENANCE_RETRIES:
+                    maintenance_attempts += 1
+                    note_throttled(
+                        seconds=MAINTENANCE_PAUSE_SECONDS,
+                        reason="BscScan Maintenance Mode",
+                    )
+                    continue
+                maintenance_detected = True
+                raise RuntimeError("bscscan: Maintenance Mode")
             if is_cloudflare_html(html):
                 rotate_cookie("Cloudflare challenge", seen_generation=generation)
                 continue
@@ -352,9 +367,19 @@ def eth_call(data, label=""):
 
 
 def decode_abi_string(hex_result):
+    if not isinstance(hex_result, str) or not hex_result.startswith("0x"):
+        raise ValueError(f"invalid ABI hex result: {hex_result!r}")
     raw = bytes.fromhex(hex_result[2:])
-    length = int.from_bytes(raw[32:64], "big")
-    return raw[64 : 64 + length].decode("utf-8")
+    if len(raw) < 64:
+        raise ValueError(f"empty or truncated ABI string ({len(raw)} bytes)")
+    offset = int.from_bytes(raw[0:32], "big")
+    if offset + 32 > len(raw):
+        raise ValueError(f"ABI string offset out of bounds ({offset} > {len(raw)})")
+    length = int.from_bytes(raw[offset : offset + 32], "big")
+    start = offset + 32
+    if start + length > len(raw):
+        raise ValueError(f"ABI string length out of bounds ({start + length} > {len(raw)})")
+    return raw[start : start + length].decode("utf-8")
 
 
 def fetch_token_uri_attrs(token_id):
@@ -522,6 +547,9 @@ def main():
 
         save_progress(progress)
         info(f"Batch done — {done}/{len(remaining)} tokens", indent=2)
+        if maintenance_detected:
+            fail("BscScan is in Maintenance Mode — aborting crawl to avoid wasted refreshes")
+            break
         if cloudflare_challenged:
             fail("Cloudflare challenge — stopping. Re-login: python3 accounts/login.py --account " + active_account["username"])
             break
@@ -551,6 +579,8 @@ def main():
         ("Report file", os.path.basename(REPORT_FILE)),
     ])
     kv("Report contents", f"{len(out_of_sync)} out_of_sync, {len(errors)} errors")
+    if maintenance_detected:
+        raise SystemExit("BscScan is in Maintenance Mode — retry later")
 
 
 if __name__ == "__main__":
