@@ -26,6 +26,19 @@ import time
 import traceback
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# If a repo-local .venv exists and the user ran `python3 run_workflow.py` with a
+# system/global interpreter, re-exec inside .venv so dependencies and TLS 1.3 work.
+_VENV_DIR = os.path.join(SCRIPT_DIR, ".venv")
+_VENV_PYTHON = os.path.join(_VENV_DIR, "bin", "python3")
+if (
+    os.path.isfile(_VENV_PYTHON)
+    and os.path.realpath(sys.prefix) != os.path.realpath(_VENV_DIR)
+    and os.environ.get("REFRESH_VENV_REEXEC") != "1"
+):
+    os.environ["REFRESH_VENV_REEXEC"] = "1"
+    os.execv(_VENV_PYTHON, [_VENV_PYTHON, *sys.argv])
+
 sys.path.insert(0, SCRIPT_DIR)
 
 import accounts.login as login
