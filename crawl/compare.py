@@ -16,6 +16,7 @@ Env:
 import argparse
 import html
 import http.client
+import http.cookiejar
 import json
 import os
 import re
@@ -24,10 +25,11 @@ import ssl
 import sys
 import threading
 import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+
+import requests
+from requests.adapters import HTTPAdapter
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
@@ -56,10 +58,33 @@ HTTP_TIMEOUT = float(os.environ.get("CRAWL_HTTP_TIMEOUT", "30"))
 # refresh even though the token was almost always in sync. Retry them first.
 RETRIES = int(os.environ.get("CRAWL_RETRIES", "3"))
 RETRY_DELAY_SECONDS = float(os.environ.get("CRAWL_RETRY_DELAY", "2"))
-TRANSIENT_ERRORS = (socket.timeout, TimeoutError, ConnectionError, ssl.SSLError, http.client.HTTPException)
+TRANSIENT_ERRORS = (
+    socket.timeout,
+    TimeoutError,
+    ConnectionError,
+    ssl.SSLError,
+    http.client.HTTPException,
+    requests.exceptions.Timeout,
+    requests.exceptions.ConnectionError,
+    requests.exceptions.ChunkedEncodingError,
+)
+PERMANENT_SSL_MARKERS = (
+    "protocol version",
+    "certificate verify failed",
+    "wrong version number",
+    "unsupported protocol",
+)
 TRANSIENT_HTTP_CODES = (429, 500, 502, 503, 504)
 # BscScan 503 means "rotate account", not "retry" — leave it to fetch_bscscan.
 BSCSCAN_TRANSIENT_HTTP_CODES = (429, 500, 502, 504)
+
+# Reuse TCP/TLS connections across the 50-worker pool, but disable the session
+# cookie jar so per-request account cookies never bleed across rotations.
+HTTP_SESSION = requests.Session()
+HTTP_SESSION.cookies.set_policy(http.cookiejar.DefaultCookiePolicy(allowed_domains=[]))
+_adapter = HTTPAdapter(pool_connections=16, pool_maxsize=max(CONCURRENCY, 16))
+HTTP_SESSION.mount("https://", _adapter)
+HTTP_SESSION.mount("http://", _adapter)
 
 # After a BscScan 429 every worker pauses this long before its next request,
 # instead of 50 threads retrying into the same throttle.
@@ -101,42 +126,53 @@ def norm(value):
 
 
 def http_get(url, headers=None):
-    request = urllib.request.Request(url, headers=headers or {})
-    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT) as response:
-        return response.read().decode("utf-8", errors="replace")
+    response = HTTP_SESSION.get(url, headers=headers or {}, timeout=HTTP_TIMEOUT)
+    response.raise_for_status()
+    return response.content.decode("utf-8", errors="replace")
 
 
 def http_post_json(url, payload):
-    data = json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(
+    response = HTTP_SESSION.post(
         url,
-        data=data,
+        json=payload,
         headers={"content-type": "application/json"},
-        method="POST",
+        timeout=HTTP_TIMEOUT,
     )
-    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT) as response:
-        return json.loads(response.read().decode("utf-8"))
+    response.raise_for_status()
+    return response.json()
+
+
+def _http_status(error):
+    if isinstance(error, requests.HTTPError) and error.response is not None:
+        return error.response.status_code
+    return None
 
 
 def describe_error(error):
     """Short, host-agnostic description for logs and the report."""
-    if isinstance(error, urllib.error.HTTPError):
-        return f"HTTP {error.code}"
-    if isinstance(error, urllib.error.URLError):
-        return str(error.reason)
+    status = _http_status(error)
+    if status is not None:
+        return f"HTTP {status}"
     return str(error) or type(error).__name__
 
 
+def is_permanent_ssl_error(error):
+    if isinstance(error, (ssl.SSLError, requests.exceptions.SSLError)):
+        text = str(error).lower()
+        return any(marker in text for marker in PERMANENT_SSL_MARKERS)
+    return False
+
+
 def is_transient_error(error, transient_codes=TRANSIENT_HTTP_CODES):
-    if isinstance(error, urllib.error.HTTPError):
-        return error.code in transient_codes
-    if isinstance(error, urllib.error.URLError):
-        reason = error.reason
-        if isinstance(reason, TRANSIENT_ERRORS):
-            return True
-        text = str(reason).lower()
-        return "timed out" in text or "eof occurred" in text or "connection reset" in text
-    return isinstance(error, TRANSIENT_ERRORS)
+    status = _http_status(error)
+    if status is not None:
+        return status in transient_codes
+    if is_permanent_ssl_error(error):
+        return False
+    if isinstance(error, TRANSIENT_ERRORS):
+        return True
+    text = str(error).lower()
+    return "timed out" in text or "eof occurred" in text or "connection reset" in text
 
 
 def with_retries(stage, label, fn, transient_codes=TRANSIENT_HTTP_CODES):
@@ -265,20 +301,21 @@ def fetch_bscscan(token_id):
                 lambda: http_get(url, headers=headers),
                 transient_codes=BSCSCAN_TRANSIENT_HTTP_CODES,
             )
-        except urllib.error.HTTPError as error:
-            if error.code == 503:
+        except requests.HTTPError as error:
+            code = _http_status(error)
+            if code == 503:
                 rotate_cookie("HTTP 503", seen_generation=generation)
                 continue
-            if error.code == 429:
+            if code == 429:
                 # Still throttled after the per-request retries: back everyone
                 # off, then continue on the next account instead of reporting
                 # the token as a crawl error (which costs a Selenium refresh).
                 note_throttled()
                 rotate_cookie("HTTP 429", seen_generation=generation)
                 continue
-            raise RuntimeError(f"bscscan: HTTP {error.code}") from error
-        except (OSError, http.client.HTTPException) as error:
-            # URLError, timeouts, SSL EOF, connection resets all subclass OSError.
+            raise RuntimeError(f"bscscan: HTTP {code or 'error'}") from error
+        except (requests.RequestException, OSError, http.client.HTTPException) as error:
+            # Timeouts, SSL errors, connection resets, etc.
             raise RuntimeError(f"bscscan: {describe_error(error)}") from error
 
         if 'id="collapseProperties"' not in html:
@@ -305,7 +342,7 @@ def eth_call(data, label=""):
     }
     try:
         result = with_retries("rpc", label, lambda: http_post_json(RPC_URL, payload))
-    except (OSError, http.client.HTTPException, ValueError) as error:
+    except (requests.RequestException, OSError, http.client.HTTPException, ValueError) as error:
         raise RuntimeError(f"rpc: {describe_error(error)}") from error
     if result.get("error"):
         message = result["error"].get("message", "")
@@ -327,7 +364,7 @@ def fetch_token_uri_attrs(token_id):
     url = uri.replace("ipfs://", "https://ipfs.io/ipfs/")
     try:
         body = with_retries("metadata", label, lambda: http_get(url))
-    except (OSError, http.client.HTTPException) as error:
+    except (requests.RequestException, OSError, http.client.HTTPException) as error:
         raise RuntimeError(f"metadata: {describe_error(error)}") from error
     try:
         meta = json.loads(body)
@@ -390,10 +427,16 @@ def load_progress():
     return {}
 
 
+def _write_json_atomic(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w") as file:
+        json.dump(data, file, indent=2)
+    os.replace(tmp_path, path)
+
+
 def save_progress(progress):
-    os.makedirs(CRAWL_OUTPUT_DIR, exist_ok=True)
-    with open(PROGRESS_FILE, "w") as file:
-        json.dump(progress, file, indent=2)
+    _write_json_atomic(PROGRESS_FILE, progress)
 
 
 def compare_one(token_id):
@@ -427,6 +470,12 @@ def main():
 
     os.makedirs(CRAWL_OUTPUT_DIR, exist_ok=True)
     banner("Crawl — BscScan vs on-chain metadata")
+    if not ssl.HAS_TLSv1_3:
+        warn(
+            f"Python SSL ({ssl.OPENSSL_VERSION}) does not support TLS 1.3 — "
+            "BscScan requests will fail with TLSV1_ALERT_PROTOCOL_VERSION. "
+            "Use Homebrew/OpenSSL Python instead."
+        )
 
     if reset:
         progress_file, report_file = reset_compare_files()
@@ -492,8 +541,7 @@ def main():
         if entry.get("status") == "error"
     ]
 
-    with open(REPORT_FILE, "w") as file:
-        json.dump({"outOfSync": out_of_sync, "errors": errors}, file, indent=2)
+    _write_json_atomic(REPORT_FILE, {"outOfSync": out_of_sync, "errors": errors})
 
     summary("Crawl results", [
         ("in_sync", count("in_sync")),

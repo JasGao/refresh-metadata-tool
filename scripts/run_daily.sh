@@ -11,7 +11,6 @@
 set -uo pipefail
 
 REPO_DIR="${REFRESH_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-PYTHON_BIN="${REFRESH_PYTHON:-python3}"
 
 # launchd starts jobs with a minimal PATH; add the usual Homebrew/system
 # locations so python3, chromedriver, etc. resolve.
@@ -19,6 +18,9 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PA
 export PYTHONUNBUFFERED=1
 export HOME="${HOME:-$(/usr/bin/whoami | xargs -I{} /bin/sh -c 'eval echo ~{}')}"
 export USER="${USER:-$(/usr/bin/whoami)}"
+
+# launchd defaults to 256 open files per process, which long refresh batches can exhaust.
+ulimit -n 4096 2>/dev/null || true
 
 wait_for_network() {
   local max_wait="${REFRESH_NETWORK_WAIT:-90}"
@@ -56,6 +58,14 @@ if [ -f "$LOCAL_ENV" ]; then
   # shellcheck disable=SC1090
   . "$LOCAL_ENV"
   set +a
+fi
+
+if [ -n "${REFRESH_PYTHON:-}" ]; then
+  PYTHON_BIN="$REFRESH_PYTHON"
+elif [ -x "$REPO_DIR/.venv/bin/python3" ]; then
+  PYTHON_BIN="$REPO_DIR/.venv/bin/python3"
+else
+  PYTHON_BIN="python3"
 fi
 
 mkdir -p "$REPO_DIR/logs" "$BSCSCAN_CHROME_USER_DATA"

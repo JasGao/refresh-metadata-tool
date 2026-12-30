@@ -490,12 +490,14 @@ def ensure_active_account_session(token_id=None):
 
 
 def switch_active_account_session(token_id=None):
-    """Log out the current browser user and sign in as active_account."""
+    """Switch to active_account's Chrome profile and restore or log in its session."""
     username = active_account["username"]
     info(f"Switching browser session to {username}")
     _teardown_chrome(username)
     browser = ensure_driver()
-    login.reset_browser_session(browser)
+    # Do not reset_browser_session() here: each account has its own Chrome
+    # profile, and deleting cookies would wipe its remember-me session before
+    # restore_browser_session() can reuse it.
     return restore_browser_session(browser, username, token_id=token_id)
 
 

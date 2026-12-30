@@ -2,6 +2,7 @@ accounts/state.json
 accounts/state.lock
 accounts/accounts.json
 .env
+.venv/
 **/__pycache__/
 crawl/output/
 logs/*

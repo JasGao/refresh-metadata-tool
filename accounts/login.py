@@ -8,7 +8,7 @@ import sys
 import time
 
 import undetected_chromedriver as uc
-from selenium.common.exceptions import NoSuchWindowException, WebDriverException
+from selenium.common.exceptions import NoSuchWindowException, TimeoutException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -203,13 +203,15 @@ def cleanup_stale_chromedrivers(exclude_pid=None):
 
 
 def terminate_driver(driver):
-    """Quit Selenium and ensure the chromedriver service process is gone."""
+    """Quit Selenium and ensure the chromedriver service process and FDs are gone."""
     service_pid = None
+    service_proc = None
     if driver is not None:
         try:
             service = getattr(driver, "service", None)
             if service and getattr(service, "process", None):
-                service_pid = service.process.pid
+                service_proc = service.process
+                service_pid = service_proc.pid
         except Exception:
             pass
         # Close the window first and give Chrome a moment to exit on its own.
@@ -224,6 +226,14 @@ def terminate_driver(driver):
             driver.quit()
         except Exception:
             pass
+        # Release urllib3 connection pool sockets held by the Selenium executor.
+        try:
+            executor = getattr(driver, "command_executor", None)
+            conn = getattr(executor, "_conn", None)
+            if conn is not None and hasattr(conn, "clear"):
+                conn.clear()
+        except Exception:
+            pass
         if service_pid:
             for sig in (signal.SIGTERM, signal.SIGKILL):
                 try:
@@ -231,6 +241,17 @@ def terminate_driver(driver):
                 except ProcessLookupError:
                     break
                 time.sleep(0.2)
+        if service_proc is not None:
+            for stream in (service_proc.stdin, service_proc.stdout, service_proc.stderr):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
+            try:
+                service_proc.wait(timeout=2)
+            except Exception:
+                pass
 
     cleanup_stale_chrome_browsers(chrome_user_data_dir())
     cleanup_stale_chromedrivers(exclude_pid=service_pid)
@@ -450,8 +471,14 @@ def try_recover_chrome_profile(driver, username, token_id=None):
 
 def reset_browser_session(driver):
     # The first load only exists to give delete_all_cookies a bscscan.com origin;
-    # nothing reads the page, so don't wait for it to settle.
-    driver.get(LOGIN_URL)
+    # nothing reads the page, so stop and continue if it hits page load timeout.
+    try:
+        driver.get(LOGIN_URL)
+    except TimeoutException:
+        try:
+            driver.execute_script("window.stop();")
+        except Exception:
+            pass
     driver.delete_all_cookies()
     driver.get(LOGIN_URL)
     time.sleep(STEP_DELAY_SECONDS)
@@ -1003,10 +1030,13 @@ def capture_account(pool, username, password, token_id, driver=None):
                 pool.save_session(username, cookies, user_agent)
                 ok(f"Saved to account state  {username}")
                 return True
-            except NoSuchWindowException:
+            except (NoSuchWindowException, TimeoutException, WebDriverException) as error:
                 if not owns_driver or attempt >= DRIVER_RETRIES:
                     raise
-                warn(f"Browser window closed — restarting Chrome ({attempt}/{DRIVER_RETRIES})")
+                warn(
+                    f"Browser error ({type(error).__name__}) — "
+                    f"restarting Chrome ({attempt}/{DRIVER_RETRIES})"
+                )
                 quit_driver(driver)
                 driver = create_driver(username=username)
 

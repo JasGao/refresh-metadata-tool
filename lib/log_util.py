@@ -1,6 +1,12 @@
+import threading
+
+_PRINT_LOCK = threading.Lock()
+
+
 def _out(*args, **kwargs):
     kwargs.setdefault("flush", True)
-    print(*args, **kwargs)
+    with _PRINT_LOCK:
+        print(*args, **kwargs)
 
 
 def banner(title):

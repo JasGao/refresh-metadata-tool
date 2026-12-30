@@ -18,14 +18,44 @@ LABEL="com.renaiss.refresh.daily"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 AGENT_DIR="$HOME/Library/LaunchAgents"
 PLIST="$AGENT_DIR/$LABEL.plist"
-PYTHON_BIN="$(command -v python3 || true)"
 
 if [ "$(uname)" != "Darwin" ]; then
   echo "This installer targets macOS (launchd). Detected: $(uname)." >&2
   exit 1
 fi
+
+has_tls13() {
+  "$1" -c "import ssl, sys; sys.exit(0 if ssl.HAS_TLSv1_3 else 1)" >/dev/null 2>&1
+}
+
+# Pick a Python that supports TLS 1.3 (BscScan/Cloudflare rejects TLS 1.2 from
+# macOS's built-in Python 3.9 / LibreSSL 2.8.3).
+PYTHON_BIN="${REFRESH_PYTHON:-}"
 if [ -z "$PYTHON_BIN" ]; then
-  echo "python3 not found on PATH. Install it (and 'pip install selenium undetected-chromedriver') first." >&2
+  for candidate in \
+    "$REPO_DIR/.venv/bin/python3" \
+    "/opt/homebrew/bin/python3" \
+    "/usr/local/bin/python3" \
+    "$(command -v python3 || true)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ] && has_tls13 "$candidate"; then
+      PYTHON_BIN="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$PYTHON_BIN" ]; then
+  echo "No TLS 1.3-capable python3 found (macOS system python3 uses LibreSSL 2.8.3, which BscScan rejects)." >&2
+  echo "Install Homebrew Python and create a venv first:" >&2
+  echo "  brew install python" >&2
+  echo "  /opt/homebrew/bin/python3 -m venv $REPO_DIR/.venv   # or /usr/local/bin/python3 on Intel Mac" >&2
+  echo "  $REPO_DIR/.venv/bin/pip install undetected-chromedriver selenium requests setuptools" >&2
+  exit 1
+fi
+
+if ! has_tls13 "$PYTHON_BIN"; then
+  echo "ERROR: $PYTHON_BIN does not support TLS 1.3 ($("$PYTHON_BIN" -c 'import ssl; print(ssl.OPENSSL_VERSION)' 2>/dev/null || echo unknown))." >&2
+  echo "BscScan rejects TLS 1.2 with TLSV1_ALERT_PROTOCOL_VERSION. Point REFRESH_PYTHON at a Homebrew/OpenSSL Python." >&2
   exit 1
 fi
 
@@ -42,9 +72,9 @@ HOUR=$((10#${TIME%%:*}))
 MIN=$((10#${TIME##*:}))
 
 # Warn early if deps are missing for this interpreter.
-if ! "$PYTHON_BIN" -c "import selenium, undetected_chromedriver" >/dev/null 2>&1; then
-  echo "WARNING: $PYTHON_BIN is missing selenium/undetected-chromedriver." >&2
-  echo "         Run: $PYTHON_BIN -m pip install selenium undetected-chromedriver" >&2
+if ! "$PYTHON_BIN" -c "import selenium, undetected_chromedriver, requests" >/dev/null 2>&1; then
+  echo "WARNING: $PYTHON_BIN is missing selenium/undetected-chromedriver/requests." >&2
+  echo "         Run: $PYTHON_BIN -m pip install selenium undetected-chromedriver requests setuptools" >&2
 fi
 
 mkdir -p "$AGENT_DIR" "$REPO_DIR/logs"
@@ -90,6 +120,16 @@ $prog_args
     <false/>
     <key>ProcessType</key>
     <string>Interactive</string>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>4096</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>4096</integer>
+    </dict>
     <key>StandardOutPath</key>
     <string>$REPO_DIR/logs/launchd.out.log</string>
     <key>StandardErrorPath</key>
