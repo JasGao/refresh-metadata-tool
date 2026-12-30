@@ -1,0 +1,17 @@
+=== refresh run: 2026-12-30 20:21:11.385736 ===
+repo=/Users/jasmine/refresh
+python=/Users/jasmine/refresh/.venv/bin/python3 (3.15.2)
+args=--help
+usage: run_workflow.py [-h] [--skip-fetch] [--skip-login] [--skip-reset]
+                       [--crawl-only]
+
+Run the BscScan diff + refresh workflow.
+
+options:
+  -h, --help    show this help message and exit
+  --skip-fetch  Skip step 1 (keep local tokens.csv, don't pull the Google
+                Sheet)
+  --skip-login  Skip Selenium login (use existing cookies)
+  --skip-reset  Skip step 3 (resume crawl)
+  --crawl-only  Skip step 5 (refresh)
+=== exit 0 at 2026-12-30 20:21:11.392279 ===
