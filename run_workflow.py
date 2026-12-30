@@ -159,8 +159,9 @@ def parse_args():
     return parser.parse_args()
 
 
-def main():
-    args = parse_args()
+def main(args=None):
+    if args is None:
+        args = parse_args()
 
     banner("BscScan Metadata Workflow")
 
@@ -242,6 +243,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # Parse CLI args before locking or opening a run log so --help / bad flags
+    # don't create or push a fake log.
+    cli_args = parse_args()
     try:
         acquire_run_lock()
     except SystemExit as exc:
@@ -253,7 +257,7 @@ if __name__ == "__main__":
     # the interpreter prints after that (tracebacks, SystemExit messages) only
     # reaches the terminal, never the pushed log.
     try:
-        main()
+        main(cli_args)
     except SystemExit as exc:
         code = exit_code_from_system_exit(exc)
         if code != 0 and exc.code is not None and not isinstance(exc.code, int):
