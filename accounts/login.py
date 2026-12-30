@@ -361,11 +361,19 @@ def apply_command_timeout(driver, timeout=COMMAND_TIMEOUT):
 
     Selenium's ClientConfig.timeout defaults to None, which urllib3 reads as "no
     timeout" — a hung renderer then stalls the run indefinitely with no output.
+    Rebuild the urllib3 PoolManager after updating _client_config.timeout, since
+    RemoteConnection.__init__ already constructed _conn before this runs.
     """
     if timeout <= 0 or driver is None:
         return
     try:
-        driver.command_executor._client_config.timeout = timeout
+        executor = driver.command_executor
+        executor._client_config.timeout = timeout
+        if hasattr(executor, "_get_connection_manager"):
+            old_conn = getattr(executor, "_conn", None)
+            executor._conn = executor._get_connection_manager()
+            if old_conn is not None and hasattr(old_conn, "clear"):
+                old_conn.clear()
     except Exception:
         pass
     try:
